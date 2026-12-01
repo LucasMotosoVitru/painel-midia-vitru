@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoria de Tagueamento & Jornada: Blog do Enem (blogdoenem.com.br) | Vitru</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M32 10v44M13 21l38 22M13 43l38-22' stroke='%23FACC15' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root[data-theme="light"] {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --ink-primary: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --brand-primary: #0F766E;
+      --status-crit-bg: #FEF2F2;
+      --status-crit-text: #B91C1C;
+      --status-crit-border: #FECACA;
+      --status-warn-bg: #FFFBEB;
+      --status-warn-text: #B45309;
+      --status-warn-border: #FDE68A;
+      --status-ok-bg: #ECFDF5;
+      --status-ok-text: #047857;
+      --status-ok-border: #A7F3D0;
+      --status-info-bg: #F0F9FF;
+      --status-info-text: #0369A1;
+      --status-info-border: #BAE6FD;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      --shadow-popover: 0 12px 32px -4px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+    }
+    :root[data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --ink-primary: #F8FAFC;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+      --border-hairline: #1E293B;
+      --border-strong: #334155;
+      --brand-primary: #38BDF8;
+      --status-crit-bg: rgba(239, 68, 68, 0.14);
+      --status-crit-text: #FCA5A5;
+      --status-crit-border: rgba(239, 68, 68, 0.35);
+      --status-warn-bg: rgba(245, 158, 11, 0.14);
+      --status-warn-text: #FCD34D;
+      --status-warn-border: rgba(245, 158, 11, 0.35);
+      --status-ok-bg: rgba(16, 185, 129, 0.14);
+      --status-ok-text: #6EE7B7;
+      --status-ok-border: rgba(16, 185, 129, 0.35);
+      --status-info-bg: rgba(56, 189, 248, 0.14);
+      --status-info-text: #7DD3FC;
+      --status-info-border: rgba(56, 189, 248, 0.35);
+      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-popover: 0 16px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 20px 28px 64px;
+    }
+
+    /* Independent Site Selector Bar at the Very Top */
+    .site-switcher-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .site-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .site-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      transition: all 160ms ease;
+    }
+    .site-pill:hover {
+      border-color: var(--brand-primary);
+      color: var(--ink-primary);
+    }
+    .site-pill.current {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary);
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 22px;
+    }
+    .brand-group { display: flex; flex-direction: column; gap: 6px; }
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      background: var(--status-info-bg);
+      border: 1px solid var(--status-info-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    h1.editorial-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(24px, 2.3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+    .subtitle { font-size: 14px; color: var(--ink-secondary); max-width: 84ch; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 160ms ease;
+    }
+    .btn-action:hover { border-color: var(--brand-primary); }
+    .btn-action.active-dev { background: #FEF3C7; color: #92400E; border-color: #F59E0B; }
+
+    /* 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 13px; font-weight: 700; color: var(--ink-secondary); }
+    .kpi-val {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .kpi-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 8px; }
+
+    /* Didactic Tooltip */
+    .tooltip-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .tooltip-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+    }
+    .tooltip-btn:hover, .tooltip-btn:focus {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary);
+      outline: none;
+    }
+    .tooltip-box {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 330px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow-popover);
+      z-index: 100;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      transition: opacity 150ms ease;
+    }
+    .tooltip-wrap:hover .tooltip-box,
+    .tooltip-wrap:focus-within .tooltip-box {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .tt-section { margin-bottom: 8px; }
+    .tt-section:last-child { margin-bottom: 0; }
+    .tt-label { display: block; font-size: 11px; font-weight: 800; color: var(--brand-primary); margin-bottom: 2px; }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .chip.critical { background: var(--status-crit-bg); color: var(--status-crit-text); border-color: var(--status-crit-border); }
+    .chip.warning { background: var(--status-warn-bg); color: var(--status-warn-text); border-color: var(--status-warn-border); }
+    .chip.ok { background: var(--status-ok-bg); color: var(--status-ok-text); border-color: var(--status-ok-border); }
+    .chip.info { background: var(--status-info-bg); color: var(--status-info-text); border-color: var(--status-info-border); }
+
+    /* BLUF Banner */
+    .bluf-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--brand-primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .bluf-banner strong { color: var(--ink-primary); }
+
+    /* 4 Internal Views of THIS Site */
+    .page-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+      background: var(--bg-subtle);
+      padding: 8px;
+      border-radius: 15px;
+      border: 1px solid var(--border-hairline);
+    }
+    .page-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 160ms ease;
+    }
+    .page-tab:hover { background: var(--bg-surface); }
+    .page-tab.active {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--brand-primary);
+      box-shadow: var(--shadow-card);
+    }
+    .page-tab-title { font-size: 14px; font-weight: 700; }
+    .page-tab-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.35; }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-title { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 700; color: var(--ink-primary); }
+    .section-sub { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Journey Stepper */
+    .journey-stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .j-node {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 150ms ease;
+    }
+    .j-node:hover { border-color: var(--brand-primary); background: var(--bg-surface); }
+    .j-node.active {
+      background: var(--bg-surface);
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    .j-node-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .j-node-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--brand-primary); }
+    .j-node-name { font-size: 13.5px; font-weight: 700; color: var(--ink-primary); margin-bottom: 4px; }
+    .j-node-route { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-muted); word-break: break-all; }
+
+    .journey-detail-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .jd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .jd-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .jd-box-title { font-size: 12.5px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .jd-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--ink-secondary); }
+    .jd-list li { padding-left: 12px; border-left: 2px solid var(--border-strong); }
+
+    /* Tables */
+    .matrix-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+    .matrix-table th {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .matrix-table td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--ink-secondary);
+    }
+    .matrix-table tr:hover td { background: var(--bg-subtle); }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .search-input, .select-filter {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+    .search-input { min-width: 280px; }
+
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+    /* Dev Mode Isolation */
+    .dev-only { display: none; }
+    body.dev-mode .dev-only { display: block; }
+    body.dev-mode span.dev-only { display: inline-block; }
+    .code-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--ink-primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 900;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-popover);
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid, .page-nav { grid-template-columns: repeat(2, 1fr); }
+      .split-2, .jd-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px 48px; }
+      .kpi-grid, .page-nav { grid-template-columns: 1fr; }
+      .tooltip-box { width: 260px; right: -10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Independent Site Switcher -->
+    <div class="site-switcher-bar">
+      <div class="site-pills">
+        <span style="font-size:12.5px;font-weight:700;color:var(--ink-muted);margin-right:4px;">SELECIONE O SITE (AUDITORIAS SEPARADAS):</span>
+        <a href="auditoria-curso-enem.html" class="site-pill ">
+          🎓 Site 1: Curso Enem Gratuito (cursoenemgratuito.com.br)
+        </a>
+        <a href="auditoria-blog-enem.html" class="site-pill current">
+          📰 Site 2: Blog do Enem (blogdoenem.com.br)
+        </a>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-action">← Hub Mídia Vitru</a>
+        <button type="button" class="btn-action" onclick="toggleTheme()">🌗 Tema Claro / Escuro</button>
+        <button type="button" class="btn-action" id="btnDev" onclick="toggleDevMode()">🛠️ Modo Dev (IDs & Código)</button>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="eyebrow-badge">📰 Auditoria Exclusiva • Site 2: Blog do Enem (blogdoenem.com.br)</span>
+        <h1 class="editorial-title">Auditoria de Tagueamento & Jornada: Blog do Enem</h1>
+        <p class="subtitle">Análise 100% dedicada ao portal Blog do Enem: inventário das 22 tags e 24 gatilhos (v51), diagnóstico de falsas conversões no Google Ads, funil de Bolsas de Estudo, formulários RD Station e limpeza de scripts fixos no código-fonte.</p>
+      </div>
+      <a href="auditoria-curso-enem.html" class="btn-action" style="border-color:var(--brand-primary);color:var(--brand-primary);">
+        Alternar para auditoria do Curso Enem Gratuito (cursoenemgratuito.com.br) ➔
+      </a>
+    </header>
+
+    <!-- 4 KPI Cards Dedicated 100% to THIS Site -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="bluf-banner">
+      <strong>BLUF (Blog do Enem):</strong> O portal Blog do Enem possui 22 tags configuradas em seu GTM oficial (v51) e altíssima velocidade de entrega via cache (~40ms TTFB), mas apresenta 4 falhas críticas de tagueamento que distorcem os dados de marketing: (1) A Tag #28 ("[Google Ads] Tag base") foi criada como tag de Conversão e colocada em Todas as Páginas — toda matéria lida dispara uma conversão no Google Ads; (2) O código HTML do Blog carrega por fora do GTM o rastreador do Curso Enem Gratuito, enviando visitas e formulários RD do Blog para a propriedade errada; (3) Todas as tags de Consulta de Bolsas e Cliques Internos (Tags #35, #38, #48, #57, #64 e #68) estão com gatilhos quebrados (0 disparos no mês); (4) Os parâmetros enviados pelo GTM (form_name, clicked_post, banner_link) não foram cadastrados nas Dimensões Personalizadas do GA4 do Blog.
+    </div>
+
+    <!-- 4 Dedicated Sub-Tabs for THIS Site -->
+    <nav class="page-nav" aria-label="Abas de aprofundamento do site">
+      <button type="button" class="page-tab active" onclick="switchTab('jornada', this)">
+        <div class="page-tab-title">🗺️ 1. Jornada do Usuário & Formulários</div>
+        <div class="page-tab-desc">Passo a passo interativo de cada tela do Blog do Enem, o que dispara hoje e onde estão os pontos cegos.</div>
+      </button>
+      <button type="button" class="page-tab" onclick="switchTab('inventario', this)">
+        <div class="page-tab-title">🏷️ 2. Inventário de Tags & Gatilhos (22 Tags)</div>
+        <div class="page-tab-desc">Tabela completa e clicável de todas as tags e gatilhos exclusivos do Blog do Enem.</div>
+      </button>
+      <button type="button" class="page-tab" onclick="switchTab('matriz', this)">
+        <div class="page-tab-title">🧭 3. Cenário Atual, Recomendações & Futuro</div>
+        <div class="page-tab-desc">O que acontece hoje no Blog do Enem, o que corrigir e o que poderemos extrair quando estivermos maduros.</div>
+      </button>
+      <button type="button" class="page-tab" onclick="switchTab('tecnico', this)">
+        <div class="page-tab-title">⚡ 4. Latência, GA4 & Histórico de Versões</div>
+        <div class="page-tab-desc">Tempo de carregamento dos scripts, auditoria interna da propriedade GA4 e últimas versões publicadas no GTM.</div>
+      </button>
+    </nav>
+
+    <!-- TAB 1: JORNADA INTERATIVA + RESUMO DO CENÁRIO -->
+    <main id="tab-jornada" class="page-view active">
+      <section class="card" style="margin-bottom: 24px;">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Mapa Interativo da Jornada no Blog do Enem (Clique em Cada Etapa)</h2>
+            <p class="section-sub">Inspeção detalhada de todas as etapas de navegação e conversão de blogdoenem.com.br em Desktop e Mobile.</p>
+          </div>
+          <div class="tooltip-wrap">
+            <button type="button" class="tooltip-btn">?</button>
+            <div class="tooltip-box">
+              <div class="tt-section"><span class="tt-label">Para Negócios:</span>Clique nos cartões numerados abaixo para ver o que o estudante faz em cada etapa do Blog do Enem e quais avisos de marketing estão funcionando ou falhando.</div>
+              <div class="tt-section"><span class="tt-label">Para Técnicos:</span>Evidência capturada ao vivo pelo Cesare (Playwright + CDP) inspecionando DOM, dataLayer e beacons de rede em blogdoenem.com.br.</div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-stepper" id="stepperContainer"></div>
+        <div class="journey-detail-panel" id="journeyDetailContainer"></div>
+      </section>
+
+      <!-- Diagnostics Cards Specific to THIS Site -->
+      <div class="split-2" id="diagCardsGrid"></div>
+    </main>
+
+    <!-- TAB 2: INVENTÁRIO COMPLETO DE TAGS & GATILHOS -->
+    <main id="tab-inventario" class="page-view">
+      <section class="card" style="margin-bottom: 24px;">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Inventário Completo de Tags — Blog do Enem (22 Tags Auditadas)</h2>
+            <p class="section-sub">Clique em qualquer linha da tabela para abrir a ficha didática completa da tag (Onde dispara, Duplicidade, Latência, Parâmetros e Como Corrigir).</p>
+          </div>
+          <div class="tooltip-wrap">
+            <button type="button" class="tooltip-btn">?</button>
+            <div class="tooltip-box">
+              <div class="tt-section"><span class="tt-label">Para Negócios:</span>Relação completa de todas as ferramentas de medição instaladas exclusivamente no Blog do Enem.</div>
+              <div class="tt-section"><span class="tt-label">Para Técnicos:</span>Extraído diretamente da versão live v51 via GTM API v2.</div>
+            </div>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" class="search-input" id="tagSearch" placeholder="🔍 Buscar tag, evento, finalidade ou rota..." oninput="renderTagTable()" />
+          <select class="select-filter" id="platFilter" onchange="renderTagTable()">
+            <option value="ALL">Todas as Plataformas</option>
+            <option value="GA4">GA4 (Google Analytics)</option>
+            <option value="Floodlight CM360">Floodlight CM360</option>
+            <option value="Google Ads">Google Ads</option>
+            <option value="Meta Pixel">Meta Pixel</option>
+            <option value="IVC NSC">IVC / Outros</option>
+          </select>
+          <select class="select-filter" id="sevFilter" onchange="renderTagTable()">
+            <option value="ALL">Todos os Diagnósticos</option>
+            <option value="critical">🚨 Crítico (Prioridade Onda 0)</option>
+            <option value="warning">⚠️ Atenção / Melhoria</option>
+            <option value="ok">✅ Saudável</option>
+            <option value="info">ℹ️ Informativo / Pausada</option>
+          </select>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Tag & Finalidade no Blog do Enem</th>
+                <th>Plataforma</th>
+                <th>Onde Dispara Hoje</th>
+                <th>Diagnóstico</th>
+                <th>Explicação Didática & Recomendação</th>
+              </tr>
+            </thead>
+            <tbody id="tagsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Triggers Inventory of THIS Site -->
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Inventário de Gatilhos (Regras de Acionamento) — Blog do Enem</h2>
+            <p class="section-sub">Todas as regras configuradas no GTM do Blog do Enem indicando quais estão ativas e quais estão órfãs (sem tag vinculada).</p>
+          </div>
+          <div class="tooltip-wrap">
+            <button type="button" class="tooltip-btn">?</button>
+            <div class="tooltip-box">
+              <div class="tt-section"><span class="tt-label">Para Negócios:</span>Gatilhos são as regras que dizem "quando" uma etiqueta deve disparar (ex: quando o aluno clica num botão ou envia o cadastro).</div>
+              <div class="tt-section"><span class="tt-label">Para Técnicos:</span>Cruza firingTriggerId e blockingTriggerId de todas as tags com a lista de triggers do contêiner.</div>
+            </div>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Nome do Gatilho no GTM</th>
+                <th>Tipo de Evento</th>
+                <th>Condição Técnica Configurada</th>
+                <th>Status de Uso</th>
+              </tr>
+            </thead>
+            <tbody id="triggersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3: MATRIZ CENÁRIO ATUAL VS RECOMENDAÇÕES VS FUTURO -->
+    <main id="tab-matriz" class="page-view">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Cenário Atual vs. Recomendações vs. O Que Poderemos Extrair — Blog do Enem</h2>
+            <p class="section-sub">Visão executiva exclusiva do Blog do Enem: o que encontramos hoje, as melhorias recomendadas e os indicadores que poderemos extrair na próxima fase.</p>
+          </div>
+          <div class="tooltip-wrap">
+            <button type="button" class="tooltip-btn">?</button>
+            <div class="tooltip-box">
+              <div class="tt-section"><span class="tt-label">Para Negócios:</span>Mostra o retorno prático de arrumar o tagueamento do Blog do Enem antes de começarmos a analisar volumes.</div>
+              <div class="tt-section"><span class="tt-label">Para Técnicos:</span>Roteiro de refatoração do contêiner GTM e do DataLayer de blogdoenem.com.br.</div>
+            </div>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="width: 19%;">Frente do Blog do Enem</th>
+                <th style="width: 27%;">🚨 1. Cenário Atual (Como está hoje)</th>
+                <th style="width: 27%;">🛠️ 2. Recomendações (O que vamos fazer)</th>
+                <th style="width: 27%;">🚀 3. O Que Poderemos Extrair (Quando maduro)</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 4: LATÊNCIA, GA4 & HISTÓRICO DE VERSÕES -->
+    <main id="tab-tecnico" class="page-view">
+      <div class="split-2">
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Latência & Peso dos Rastreadores no Blog do Enem</h2>
+              <p class="section-sub">Tempo médio de carregamento de cada script externo medido em blogdoenem.com.br.</p>
+            </div>
+            <div class="tooltip-wrap">
+              <button type="button" class="tooltip-btn">?</button>
+              <div class="tooltip-box">
+                <div class="tt-section"><span class="tt-label">Para Negócios:</span>Mostra quais etiquetas são mais leves e quais exigem atenção para não deixar o site lento no celular do aluno.</div>
+                <div class="tt-section"><span class="tt-label">Para Técnicos:</span>Cronometragem de rede via Chrome DevTools Protocol (CDP) com cache desabilitado.</div>
+              </div>
+            </div>
+          </div>
+          <div id="latencyContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Histórico das Últimas Versões do GTM — Blog do Enem</h2>
+              <p class="section-sub">As últimas 5 versões publicadas no contêiner oficial de blogdoenem.com.br.</p>
+            </div>
+            <div class="tooltip-wrap">
+              <button type="button" class="tooltip-btn">?</button>
+              <div class="tooltip-box">
+                <div class="tt-section"><span class="tt-label">Para Negócios:</span>Mostra a linha do tempo das últimas mexidas feitas no gerenciador de tags do Blog do Enem.</div>
+                <div class="tt-section"><span class="tt-label">Para Técnicos:</span>Extraído via GTM API v2 (versions.get).</div>
+              </div>
+            </div>
+          </div>
+          <div id="historyContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- HIDDEN DEV MODE DRAWER FOR THIS SITE -->
+    <section class="card dev-only" style="margin-top: 24px; border: 2px dashed #F59E0B;">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🛠️ Modo Dev — IDs Oficiais & Checklist Técnico (Blog do Enem)</h2>
+          <p class="section-sub">Especificação técnica exclusiva para execução no contêiner e front-end de blogdoenem.com.br.</p>
+        </div>
+      </div>
+      <div class="jd-box">
+        <ul class="jd-list" id="devChecklistContainer"></ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal for Tag Details -->
+  <div class="modal-backdrop" id="tagModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card" id="tagModalContent"></div>
+  </div>
+
+  <script>
+    const SITE = {"siteName":"Blog do Enem","siteDomain":"blogdoenem.com.br","pageFileName":"auditoria-blog-enem.html","otherSiteName":"Curso Enem Gratuito (cursoenemgratuito.com.br)","otherSiteFile":"auditoria-curso-enem.html","accentColor":"#0F766E","eyebrow":"📰 Auditoria Exclusiva • Site 2: Blog do Enem (blogdoenem.com.br)","heroTitle":"Auditoria de Tagueamento & Jornada: Blog do Enem","heroSubtitle":"Análise 100% dedicada ao portal Blog do Enem: inventário das 22 tags e 24 gatilhos (v51), diagnóstico de falsas conversões no Google Ads, funil de Bolsas de Estudo, formulários RD Station e limpeza de scripts fixos no código-fonte.","bluf":"O portal Blog do Enem possui 22 tags configuradas em seu GTM oficial (v51) e altíssima velocidade de entrega via cache (~40ms TTFB), mas apresenta 4 falhas críticas de tagueamento que distorcem os dados de marketing: (1) A Tag #28 (\"[Google Ads] Tag base\") foi criada como tag de Conversão e colocada em Todas as Páginas — toda matéria lida dispara uma conversão no Google Ads; (2) O código HTML do Blog carrega por fora do GTM o rastreador do Curso Enem Gratuito, enviando visitas e formulários RD do Blog para a propriedade errada; (3) Todas as tags de Consulta de Bolsas e Cliques Internos (Tags #35, #38, #48, #57, #64 e #68) estão com gatilhos quebrados (0 disparos no mês); (4) Os parâmetros enviados pelo GTM (form_name, clicked_post, banner_link) não foram cadastrados nas Dimensões Personalizadas do GA4 do Blog.","kpis":[{"title":"1. Saúde do Tagueamento (Blog do Enem)","value":"42 / 100","badge":"Dívida Técnica Alta em Gatilhos & Mídia","badgeType":"critical","subtitle":"Conversões falsas em All Pages + gatilhos quebrados","tooltipBiz":"Nota de 0 a 100 que avalia exclusivamente a saúde da coleta de dados do site Blog do Enem. É impactada pelo disparo de conversões falsas em todas as páginas e pelos gatilhos de formulário que pararam de funcionar.","tooltipTech":"Auditado via GTM API v2 (GTM-TX7JCB v51) + GA4 Data API (properties/249454044) + Cesare CDP: Penalizado pela Tag #28 (awct em All Pages), 9 gatilhos órfãos de CSS Modules, 5 tags de evento com 0 disparos e scripts hardcoded no HTML."},{"title":"2. Inventário do Site (Blog do Enem)","value":"22 Tags","badge":"20 Ativas • 2 Pausadas • 24 Gatilhos","badgeType":"warning","subtitle":"9 Gatilhos Órfãos (Abandonados no GTM)","tooltipBiz":"Total de etiquetas e regras de acionamento configuradas exclusivamente dentro do gerenciador de tags do Blog do Enem.","tooltipTech":"Contêiner GTM-TX7JCB (v51): 6 tags GA4 (1 pausada), 7 tags Floodlight CM360, 6 tags Google Ads, 1 tag Universal Analytics legada (pausada) e 1 tag IVC NSC. Dos 24 gatilhos, 9 não estão vinculados a nenhuma tag."},{"title":"3. Funil de Bolsas & Formulários RD","value":"0 Disparos","badge":"Descompasso GTM vs. GA4 e CSS Quebrado","badgeType":"critical","subtitle":"Tags #35, #38, #48 e #57 inoperantes no GTM","tooltipBiz":"As tags criadas no GTM para medir quem busca Bolsas de Estudo ou envia formulários pararam de disparar porque procuram códigos visuais antigos da tela ou esperam um evento (\"form_send\") que o site não emite.","tooltipTech":"Tag #35 depende da classe compilada \"_button_5ll53_1\"; Tags #38, #48 e #57 aguardam o customEvent \"form_send\" (0 registros em properties/249454044). Além disso, o Key Event no GA4 chama-se \"formulario_bolsas_estudos\", mas a Tag #48 envia \"bolsas_consulta\"."},{"title":"4. Mídia Paga & Código-Fonte (HTML)","value":"2 Conflitos","badge":"Conversão Ads em All Pages + Script Externo","badgeType":"critical","subtitle":"Tag #28 inflando Google Ads + Ausência de Meta Pixel","tooltipBiz":"Toda página aberta no Blog dispara uma conversão para o Google Ads (Tag #28), o código-fonte do site envia dados por fora do GTM e não existe Pixel da Meta instalado no GTM do Blog.","tooltipTech":"A Tag #28 é do tipo awct (conversionLabel=pJGoCJ3qjeYCELOansMD) vinculada ao trigger All Pages (2147479553). No HTML do WordPress, há scripts inline carregando gtag.js duplicado e instanciando RDStationForms com ID de outra propriedade."}],"strategicMatrix":[{"area":"1. Conversão Falsa do Google Ads em Todas as Páginas (Tag #28)","current":"No GTM do Blog do Enem, a Tag #28 foi nomeada como \"[Google Ads] Tag base\", mas foi construída como uma tag de Conversão do Google Ads (com rótulo pJGoCJ3qjeYCELOansMD) e vinculada a Todas as Páginas (All Pages). O Cesare confirmou ao vivo: cada notícia ou artigo aberto no Blog dispara uma conversão no Google Ads.","recommendation":"Pausar imediatamente a Tag #28 no GTM do Blog do Enem! O contêiner já possui a Tag #53 (\"Tag do Google AW-946310451\"), que faz o papel correto de inicializar a Tag Base do Google Ads sem disparar conversões falsas.","unlocks":"Estanca imediatamente a inflação artificial de conversões na conta de Google Ads, impedindo que o orçamento de mídia seja desperdiçado otimizando para meros leitores de artigos em vez de leads reais."},{"area":"2. Funil de Consulta de Bolsas de Estudo (Tags #35, #38 e #48)","current":"1) A Tag #35 tenta medir cliques no botão de Bolsas procurando um código temporário de CSS (\"_button_5ll53_1\") — existem 8 gatilhos órfãos no GTM tentando adivinhar códigos CSS parecidos que quebraram após atualizações do site; 2) As Tags #38 e #48 esperam o evento \"form_send\" que o site não dispara; 3) O GA4 espera a conversão \"formulario_bolsas_estudos\", mas a Tag #48 envia o nome \"bolsas_consulta\".","recommendation":"1) Parar de usar classes CSS compiladas e disparar um evento fixo no dataLayer ao interagir com o buscador de bolsas; 2) Unificar o nome do evento enviado pela Tag #48 com a conversão oficial do GA4 (\"formulario_bolsas_estudos\"); 3) Excluir os 9 gatilhos órfãos do GTM.","unlocks":"Restaura 100% da visibilidade do principal funil comercial do Blog do Enem (geração de candidatos interessados em bolsas de graduação para a Uniasselvi e Unicesumar), com rastreio imune a mudanças visuais de layout."},{"area":"3. Formulários RD Station de Apostilas e Scripts Fixos no HTML","current":"Os formulários embutidos do RD Station no Blog do Enem (ex: download de apostilas) estão configurados no código-fonte do WordPress com o identificador antigo de outra propriedade, enviando milhares de eventos \"RD Formulario Embutido\" para fora do GA4 do Blog, enquanto a Tag #57 (\"GA4 - form_send\") do próprio Blog fica com zero disparos.","recommendation":"1) Remover do código-fonte (WordPress) os scripts fixos de gtag.js que apontam para fora do Blog, centralizando 100% no GTM; 2) Conectar um listener de submissão do RD Station no GTM para disparar a Tag #57 diretamente para o GA4 oficial do Blog do Enem.","unlocks":"Todos os leads captados pelas apostilas e materiais ricos do Blog do Enem passarão a ser contabilizados corretamente dentro da propriedade oficial do Blog do Enem, com identificação exata de qual apostila gerou o lead."},{"area":"4. Cadastro de Dimensões Personalizadas Ausentes no GA4 do Blog","current":"As tags de eventos do GTM do Blog enviam 3 parâmetros importantes para o GA4: \"form_name\" (Tag #57), \"clicked_post\" (Tag #64) e \"banner_link\" (Tag #68). Porém, dentro do painel Admin do GA4 do Blog só existem 2 dimensões cadastradas (\"event_category\" e \"event_label\"). Além disso, as Tags #64 e #68 têm seletores quebrados (\"btn-read-more\" e texto \"banners\").","recommendation":"1) Cadastrar \"form_name\", \"clicked_post\" e \"banner_link\" nas Dimensões Personalizadas da propriedade GA4 do Blog; 2) Corrigir os seletores das Tags #64 e #68 para os elementos reais de matérias e banners do tema atual.","unlocks":"Os relatórios do GA4 e do Looker Studio do Blog passarão a mostrar quais matérias geram mais navegação interna, quais banners internos têm maior CTR e quais formulários convertem mais."},{"area":"5. Floodlight de Conversão na Home (Tag #95), Meta Pixel e Cross-Domain","current":"1) A Tag #95 (\"VITRU-blog-do-enem-home-page-conversao\") dispara simplesmente ao abrir a capa do Blog (\"/\"); 2) Não existe nenhuma tag do Meta Pixel no GTM do Blog do Enem; 3) O Vinculador de Conversões (Tag #27) está com Cross-Domain desligado (false) e a Tag #21 (cliques para Uniasselvi) é do antigo Universal Analytics (pausada e com regra impossível).","recommendation":"1) Mudar a Tag #95 para disparar apenas em clique de CTA; 2) Instalar o Pixel da Meta da Rede Enem no GTM do Blog; 3) Ativar o Cross-Domain Linker (Tag #27) e criar uma tag GA4 moderna medindo cliques de saída do Blog para a Uniasselvi e Unicesumar.","unlocks":"Medição completa da transferência de audiência orgânica do Blog do Enem para os portais de captação da Uniasselvi e Unicesumar, provando a contribuição do conteúdo editorial nas matrículas da companhia."}],"journeySteps":[{"id":"bstep1","num":"01","name":"Capa do Blog (/)","route":"https://blogdoenem.com.br/","status":"critical","statusLabel":"Conversão Ads Falsa na Abertura","didacticWhatHappens":"O leitor acessa a página inicial do Blog do Enem. O GTM do Blog é carregado junto com scripts de rastreio fixos no código HTML do WordPress.","currentTagsFiring":["✅ GA4 Oficial do Blog (G-D401VS4BDB): page_view (Tag #49)","✅ GA4 Parceiro NSC (G-6BMRVQ2LH8): page_view (Tag #30)","🚨 Google Ads: CONVERSÃO disparada na simples abertura da página (Tag #28!)","🚨 Floodlight: Conversão Home disparada na simples abertura da Home (Tag #95!)","✅ Floodlight: All Pages (Tag #93) + Visita Engajada no Scroll (Tag #96)","🚨 Script HTML Externo: Envia page_view por engano para outra propriedade GA4!"],"gapsAndFailures":"Ao abrir a Home do Blog: 1) A Tag #28 dispara uma conversão do Google Ads sem nenhuma ação do leitor; 2) A Tag #95 dispara uma conversão de Floodlight apenas por carregar a capa; 3) O código HTML do site carrega scripts gtag duplicados por fora do GTM.","targetArchitecture":"Pausar imediatamente a Tag #28, mover a Tag #95 para clique em botão de CTA e remover os scripts gtag fixos do HTML do WordPress.","latencyDesktop":"TTFB: 42ms (Cache CDN) • FCP: 684ms","latencyMobile":"TTFB: 55ms • FCP: 740ms"},{"id":"bstep2","num":"02","name":"Leitura de Matérias & Notas SiSU","route":"https://blogdoenem.com.br/notas-de-corte-sisu/","status":"warning","statusLabel":"Tags de Post e Banner Zeradas","didacticWhatHappens":"O estudante lê artigos sobre Notas de Corte do SiSU, ProUni e Enem, vê banners promocionais (TagFlex) e clica em links para outras matérias.","currentTagsFiring":["✅ GA4 Oficial do Blog: page_view + scroll","⚠️ Scripts Inline (Fora do GTM): \"Visualizou Modal Desktop\", \"Visualizou TagFlex\", \"Visualizou TagFlex 2\"","🚨 Google Ads: CONVERSÃO falsa novamente a cada matéria lida (Tag #28!)","✅ Floodlight: Clique no texto \"Simular agora\" (Tag #83)","🚨 GTM Tag #64 (Clique em Posts) e Tag #68 (Clique em Banners): ZERO DISPAROS!"],"gapsAndFailures":"As duas tags criadas no GTM para medir engajamento editorial estão quebradas: a Tag #64 procura a classe CSS \"btn-read-more\" (que não existe mais no site) e a Tag #68 exige que o texto visível do banner contenha a palavra \"banners\" (0 disparos no mês).","targetArchitecture":"Ajustar os seletores CSS das Tags #64 e #68 para os componentes atuais do tema WordPress e cadastrar clicked_post e banner_link nas Dimensões Personalizadas do GA4.","latencyDesktop":"TTFB: 38ms • FCP: 588ms","latencyMobile":"TTFB: 49ms • FCP: 620ms"},{"id":"bstep3","num":"03","name":"Consulta de Bolsas de Estudo","route":"https://blogdoenem.com.br/bolsas-de-estudo/","status":"critical","statusLabel":"Gatilhos de CSS e Evento Quebrados","didacticWhatHappens":"O leitor interage com o widget/formulário de Bolsas de Estudo para encontrar descontos em faculdades.","currentTagsFiring":["🚨 Google Ads Bolsas ENEM (Tag #35): Presa ao código CSS temporário \"_button_5ll53_1\"","🚨 Google Ads Ver Bolsas (Tag #38): Aguarda evento \"form_send\" (0 disparos no mês!)","🚨 GA4 bolsas_consulta (Tag #48): Aguarda \"form_send\" (0 disparos) e tem nome diferente da conversão do GA4!"],"gapsAndFailures":"1) A Tag #35 depende de um hash de CSS Module (\"_button_5ll53_1\") que muda quando o código é recompilado; 2) O site não está disparando o evento \"form_send\" no dataLayer; 3) No painel do GA4 do Blog, a conversão foi cadastrada como \"formulario_bolsas_estudos\", mas a Tag #48 foi configurada com o nome \"bolsas_consulta\".","targetArchitecture":"Emitir dataLayer.push({event: \"formulario_bolsas_estudos\", form_name: \"Bolsas\"}) no envio do formulário e unificar o nome entre GTM e GA4.","latencyDesktop":"TTFB: 190ms • FCP: 790ms","latencyMobile":"TTFB: 210ms • FCP: 850ms"},{"id":"bstep4","num":"04","name":"Download de Apostilas (RD Station)","route":"https://blogdoenem.com.br/apostilas-gratuitas/","status":"critical","statusLabel":"Leads RD Desviados no HTML","didacticWhatHappens":"O estudante preenche seu nome e e-mail em um formulário embutido do RD Station para baixar apostilas gratuitas ou provas.","currentTagsFiring":["🚨 Script RD Station no HTML: Envia o evento \"RD Formulario Embutido\" para fora da propriedade do Blog!","🚨 GTM Tag #57 (GA4 - Envio de Formulário - form_send): ZERO disparos!","⚠️ Floodlight Download Provas (Tag #97): Exige seletor \"td:nth-child(2) strong a\" com texto \"Clique aqui\""],"gapsAndFailures":"O código de inicialização do RD Station no HTML do Blog está apontando para o ID do Curso Enem em vez do Blog do Enem. Com isso, os leads gerados pelas apostilas do Blog não alimentam a Tag #57 do GTM do Blog.","targetArchitecture":"Corrigir o ID no embed do RD Station do Blog, escutar a submissão via GTM para disparar a Tag #57 e cadastrar a dimensão form_name no GA4 do Blog.","latencyDesktop":"TTFB: 441ms • FCP: 1.132ms","latencyMobile":"TTFB: 460ms • FCP: 1.210ms"}],"diagnosticsCards":[{"badge":"🚨 Mídia Paga (Urgente)","badgeType":"critical","title":"Tag #28 (\"[Google Ads] Tag base\") é na verdade uma Tag de Conversão em All Pages!","text":"Este é o erro de maior impacto imediato no Blog do Enem: alguém criou uma tag do tipo \"Acompanhamento de conversões do Google Ads\" (com conversionLabel = pJGoCJ3qjeYCELOansMD), deu a ela o nome de \"[Google Ads] Tag base\" e colocou para disparar em Todas as Páginas. Como já existe a Tag #53 fazendo a inicialização correta do Google Ads, a Tag #28 deve ser pausada imediatamente."},{"badge":"🚨 Dívida Técnica de Gatilhos","badgeType":"critical","title":"9 Gatilhos Órfãos e Uso de Hashes Temporários de CSS (_button_5ll53_1)","text":"Dos 24 gatilhos do GTM do Blog do Enem, 9 estão órfãos (sem nenhuma tag conectada). Oito deles foram criados tentando capturar cliques através de classes CSS geradas automaticamente por compilador (como \"_button_5ll53_1\", \"options_18j6m_112\" e \"options_1d46e_119\"). Esse tipo de código muda a cada deploy de front-end, quebrando o rastreio."},{"badge":"⚠️ Descompasso GTM vs. GA4","badgeType":"warning","title":"Nome da Conversão no GA4 não bate com o GTM e faltam 3 Dimensões Personalizadas","text":"Na propriedade GA4 do Blog do Enem, o evento-chave cadastrado chama-se \"formulario_bolsas_estudos\", mas a Tag #48 no GTM envia \"bolsas_consulta\". Além disso, as tags do GTM enviam os parâmetros \"form_name\", \"clicked_post\" e \"banner_link\", mas nenhum dos três foi cadastrado nas Dimensões Personalizadas do GA4 do Blog."},{"badge":"🔗 Integração Vitru & Meta Ads","badgeType":"info","title":"Ausência de Meta Pixel Ativo e Tag de Saída para Uniasselvi Presa ao Universal Analytics","text":"O contêiner GTM do Blog do Enem não possui tag do Pixel da Meta. Além disso, a única tag que media cliques de leitores do Blog indo para a Uniasselvi (Tag #21) ainda é do antigo Universal Analytics (descontinuado em 2023), está pausada e possui uma condição lógica impossível no gatilho."}],"latencyProfile":[{"vendor":"RD Station Forms (cloudfront.net + reCAPTCHA)","avgMs":360,"status":"warning","impact":"Alto nas páginas de Apostilas (Carrega scripts de formulário e reCAPTCHA invisível)"},{"vendor":"IVC NSC Auditoria (ivc.js — Tag #32)","avgMs":310,"status":"warning","impact":"Alto (Habilita supportDocumentWrite=true e envia userId literal \"login_do_usuario\")"},{"vendor":"Scripts gtag.js Duplicados no HTML (Fora do GTM)","avgMs":185,"status":"critical","impact":"Médio-Alto (O HTML do WordPress baixa múltiplos scripts gtag/destination redundantes)"},{"vendor":"Floodlight CM360 (fls.doubleclick.net — 7 Tags)","avgMs":165,"status":"warning","impact":"Médio (Dispara 2 atividades simultâneas na abertura da Home: Tag #93 e Tag #95)"},{"vendor":"Google Ads Conversion em All Pages (Tag #28 + Tag #53)","avgMs":120,"status":"critical","impact":"Médio (Dispara beacon de conversão pJGoCJ3qjeYCELOansMD em 100% das páginas lidas)"},{"vendor":"GTM Loader & GA4 Blog / NSC (Tags #30 e #49)","avgMs":85,"status":"ok","impact":"Baixo (O servidor do Blog tem excelente cache com TTFB de ~40ms em artigos)"}],"devChecklist":["<strong>Contêiner GTM Oficial (No Ar):<\/strong> <span class=\"code-mono\">GTM-TX7JCB<\/span> (accounts/380226836/containers/2409620 • Live: v51)","<strong>Contêiner EAD Blog do Enem:<\/strong> <span class=\"code-mono\">GTM-P33BXHV<\/span> (accounts/380226836/containers/68795816 • Live: v7)","<strong>Propriedade GA4 Oficial do Blog:<\/strong> <span class=\"code-mono\">G-D401VS4BDB<\/span> (properties/249454044) • GA4 Parceiro NSC: <span class=\"code-mono\">G-6BMRVQ2LH8<\/span>","<strong>Ação Onda 0.1 (Urgente):<\/strong> Pausar a Tag #28 (<span class=\"code-mono\">[Google Ads] Tag base<\/span>, tipo <span class=\"code-mono\">awct<\/span> com label <span class=\"code-mono\">pJGoCJ3qjeYCELOansMD<\/span> em All Pages). Manter apenas a Tag #53 (<span class=\"code-mono\">AW-946310451<\/span>).","<strong>Ação Onda 0.2:<\/strong> Remover do template WordPress do Blog as chamadas hardcoded para <span class=\"code-mono\">G-HP34CL9WF4<\/span> e o ID <span class=\"code-mono\">UA-105904864-1<\/span> nos embeds do RD Station.","<strong>Ação Onda 0.3:<\/strong> Na Tag #95 (<span class=\"code-mono\">home-page-conversao<\/span>), trocar o Trigger #98 (Pageview \"/\") por clique em CTA.","<strong>Ação Onda 1.1:<\/strong> Cadastrar <span class=\"code-mono\">form_name<\/span>, <span class=\"code-mono\">clicked_post<\/span> e <span class=\"code-mono\">banner_link<\/span> em <span class=\"code-mono\">properties/249454044/customDimensions<\/span> e excluir a Tag #52 (que exige URL de outro domínio) + os 9 gatilhos órfãos."],"tags":[{"id":"21","name":"Uniasselvi - External Link Event","type":"ua","paused":true,"firingTriggers":[{"id":"20","name":"Uniasselvi - Apenas links","type":"linkClick","conditions":"{{Click URL}} [contains] \"vempra.uniasselvi.com.br/\" AND {{Click URL}} [contains] \"blogdoenem.uniasselvi.com.br/\" AND {{Page URL}} [matchRegex] \".*\""}],"blockingTriggers":[],"params":{"nonInteraction":"false","overrideGaSettings":"false","eventCategory":"Links Uniasselvi","trackType":"TRACK_EVENT","gaSettings":"{{GA ID Blog do Enem}}","eventAction":"Clique link Uniasselvi","eventLabel":"{{Page Path}}"},"audit":{"platform":"Universal Analytics (Legado)","category":"Legado Descontinuado","whereFires":"Desativada (Pausada no GTM)","statusAudit":"Legado UA + Gatilho Impossível","severity":"info","businessTitle":"Tag antiga do Google Analytics Universal (UA) com regra impossível","didacticSummary":"Tag da versão antiga do Google Analytics (desligada pelo Google em 2023) que tentava medir cliques para a Uniasselvi. Além de estar pausada, o gatilho dela exige que o link clicado contenha \"vempra.uniasselvi\" E \"blogdoenem.uniasselvi\" ao mesmo tempo (o que é impossível).","technicalDiagnosis":"Universal Analytics tag (UA-30859111-1) pausada. Trigger #20 exige Click URL contains \"vempra.uniasselvi.com.br/\" AND Click URL contains \"blogdoenem.uniasselvi.com.br/\".","duplicateCheck":"N/A.","latencyImpact":"Zero (pausada).","paramAudit":"N/A.","recommendation":"Excluir a tag UA e recriar como evento GA4 outbound_uniasselvi_click usando Regex (vempra\\.uniasselvi|blogdoenem\\.uniasselvi|uniasselvi\\.com\\.br)."}},{"id":"27","name":"Vinculador de conversões","type":"gclidw","paused":false,"firingTriggers":[{"id":"2147479553","name":"All Pages (Page View)","type":"pageview","conditions":"Dispara em todas as páginas no carregamento do GTM"}],"blockingTriggers":[],"params":{"enableCrossDomain":"false","enableUrlPassthrough":"true","enableCookieOverrides":"false"},"audit":{"platform":"Google Ads","category":"Infraestrutura de Atribuição","whereFires":"Todas as páginas (All Pages)","statusAudit":"Falta Cross-Domain","severity":"warning","businessTitle":"Vinculador de Conversões sem Cross-Domain para Curso Enem / Uniasselvi","didacticSummary":"Mesmo problema do Curso Enem: o Vinculador de Conversões guarda o clique do Google Ads, mas está com enableCrossDomain=false. Quando o aluno lê uma matéria no Blog do Enem e clica para ir ao Curso Enem Gratuito ou para a Uniasselvi/Unicesumar, a sessão de mídia paga quebra.","technicalDiagnosis":"Conversion Linker (gclidw) em All Pages com enableCrossDomain=false, enableUrlPassthrough=true.","duplicateCheck":"Único linker no contêiner.","latencyImpact":"Mínimo.","paramAudit":"enableCrossDomain=false.","recommendation":"Ativar Cross-Domain Linker listando cursoenemgratuito.com.br, uniasselvi.com.br e unicesumar.edu.br."}},{"id":"28","name":"[Google Ads] Tag base","type":"awct","paused":false,"firingTriggers":[{"id":"2147479553","name":"All Pages (Page View)","type":"pageview","conditions":"Dispara em todas as páginas no carregamento do GTM"}],"blockingTriggers":[],"params":{"enableNewCustomerReporting":"false","enableConversionLinker":"true","enableProductReporting":"false","enableEnhancedConversion":"false","conversionCookiePrefix":"_gcl","enableShippingData":"false","conversionId":"{{ID - Google Ads}}","conversionLabel":"pJGoCJ3qjeYCELOansMD","rdp":"false"},"audit":{"platform":"Google Ads","category":"Conversão / Mídia Paga","whereFires":"TODAS AS PÁGINAS DO BLOG (All Pages)!","statusAudit":"Disparo Indevido Crítico","severity":"critical","businessTitle":"Tag de CONVERSÃO do Google Ads disparando em TODAS as páginas do Blog!","didacticSummary":"Alguém batizou esta tag como \"[Google Ads] Tag base\", mas criou uma tag do tipo \"Conversão do Google Ads\" (com rótulo de conversão pJGoCJ3qjeYCELOansMD) e colocou para disparar em TODAS as páginas (All Pages)! O Cesare confirmou ao vivo: cada página lida no Blog do Enem dispara uma conversão para o Google Ads, inflando artificialmente os resultados de campanha.","technicalDiagnosis":"Tag tipo awct (Google Ads Conversion Tracking, conversionId=946310451, conversionLabel=pJGoCJ3qjeYCELOansMD) vinculada ao Trigger All Pages (2147479553). Além disso, já existe a Tag #53 (Google Tag AW-946310451) fazendo o papel real de tag base!","duplicateCheck":"Confirmado pelo Cesare E2E: disparou Conversion (pJGoCJ3qjeYCELOansMD) na Home, na página de Notas de Corte do SiSU e na página de Apostilas!","latencyImpact":"Baixo (~110ms por página).","paramAudit":"Envia conversão sem ação do usuário em 100% dos pageviews.","recommendation":"PAUSAR IMEDIATAMENTE a Tag #28 na Onda 0! A Tag #53 (AW-946310451) já faz o papel correto de Tag Base do Google Ads."}},{"id":"30","name":"GA4 - NSC","type":"googtag","paused":false,"firingTriggers":[{"id":"2147479553","name":"All Pages (Page View)","type":"pageview","conditions":"Dispara em todas as páginas no carregamento do GTM"}],"blockingTriggers":[],"params":{"tagId":"G-6BMRVQ2LH8","configSettingsTable":[{"type":"map","map":[{"type":"template","key":"parameter","value":"send_page_view"},{"type":"template","key":"parameterValue","value":"true"}]}]},"audit":{"platform":"GA4 (Parceiro NSC)","category":"Parceiro Externo (NSC)","whereFires":"Todas as páginas (All Pages)","statusAudit":"Saudável","severity":"ok","businessTitle":"Google Analytics 4 do Parceiro NSC (G-6BMRVQ2LH8)","didacticSummary":"Envia visualizações de página do Blog do Enem para a propriedade GA4 do parceiro de mídia NSC (com send_page_view=true).","technicalDiagnosis":"Google Tag (tagId=G-6BMRVQ2LH8) em All Pages com send_page_view=\"true\".","duplicateCheck":"Separada da propriedade oficial G-D401VS4BDB.","latencyImpact":"Baixo (~90ms).","paramAudit":"Padrão.","recommendation":"Manter enquanto o contrato de parceria com a NSC estiver vigente."}},{"id":"32","name":"IVC - NSC","type":"html","paused":false,"firingTriggers":[{"id":"2147479553","name":"All Pages (Page View)","type":"pageview","conditions":"Dispara em todas as páginas no carregamento do GTM"}],"blockingTriggers":[],"params":{"html":"<!-- IVC TAG não remover -->\n <script type=\"text/javascript\">\n  ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalIvcNamespace=p.GlobalIvcNamespace||[];\n  p.GlobalIvcNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)\n  };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;\n  n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,\"script\",\"//gadasource.storage.googleapis.com/ivc.js\",\"ivc\"));\n  window.ivc('newTracker', 'cf', 'ivccf.ivcbrasil.org.br', {\n    idWeb: '576'\n  });\n  window.ivc('setUserId', 'login_do_usuario');\n  window.ivc('trackPageView');\n <\/script>\n<!-- IVC TAG não remover -->","supportDocumentWrite":"true"},"audit":{"platform":"IVC NSC","category":"Auditoria Externa de Mídia (IVC)","whereFires":"Todas as páginas (All Pages)","statusAudit":"Peso de Performance + Bug UserId","severity":"warning","businessTitle":"Script IVC NSC enviando userId literal \"login_do_usuario\"","didacticSummary":"Idêntico ao Curso Enem: carrega o script externo do IVC em todas as páginas com document.write habilitado e envia o texto fixo \"login_do_usuario\" como identificador de todos os leitores.","technicalDiagnosis":"Custom HTML (supportDocumentWrite=true) carregando ivc.js e chamando window.ivc(\"setUserId\", \"login_do_usuario\").","duplicateCheck":"Sem duplicidade no contêiner.","latencyImpact":"Alto (~310ms).","paramAudit":"setUserId estático incorreto.","recommendation":"Remover a chamada estática setUserId(\"login_do_usuario\")."}},{"id":"35","name":"[Google Ads] Bolsas ENEM","type":"awct","paused":false,"firingTriggers":[{"id":"34","name":"Click bolsas","type":"click","conditions":"{{Click Classes}} [contains] \"_button_5ll53_1\""}],"blockingTriggers":[],"params":{"enableNewCustomerReporting":"false","enableConversionLinker":"true","enableProductReporting":"false","enableEnhancedConversion":"false","conversionCookiePrefix":"_gcl","enableShippingData":"false","conversionId":"{{ID - Google Ads}}","conversionLabel":"fI5ECISZp4sYELOansMD","rdp":"false"},"audit":{"platform":"Google Ads","category":"Conversão (Bolsas de Estudo)","whereFires":"Clique em botão com classe CSS compilada \"_button_5ll53_1\"","statusAudit":"Gatilho Quebrado (CSS Hash)","severity":"critical","businessTitle":"Conversão de Bolsas ENEM presa a classe CSS temporária (_button_5ll53_1)","didacticSummary":"Deveria avisar o Google Ads quando o leitor clica para buscar Bolsas do Enem. Porém, o gatilho procura um código aleatório gerado pelo compilador (\"_button_5ll53_1\"). Sempre que o desenvolvedor atualiza o layout, esse código muda e a tag para de disparar.","technicalDiagnosis":"Google Ads Conversion (label=fI5ECISZp4sYELOansMD) no Trigger #34 (click onde {{Click Classes}} contains \"_button_5ll53_1\").","duplicateCheck":"Existem outros 7 gatilhos órfãos (#36 a #44) no contêiner tentando adivinhar hashes CSS diferentes (_18j6m_112, _1d46e_112, etc.), provando que o seletor quebrou várias vezes!","latencyImpact":"Zero (não dispara quando o hash muda).","paramAudit":"Sem parâmetros.","recommendation":"Substituir todos os gatilhos de hash CSS por um atributo fixo data-track=\"bolsas-cta\" ou evento dataLayer.push({event: \"bolsas_cta_click\"})."}},{"id":"38","name":"[Google Ads] Ver Bolsas de Estudo","type":"awct","paused":false,"firingTriggers":[{"id":"54","name":"Event - form_send - Bolsas de Estudo","type":"customEvent","conditions":"{{DL - form_name}} [contains] \"Bolsas\" AND {{_event}} [equals] \"form_send\""}],"blockingTriggers":[],"params":{"enableNewCustomerReporting":"false","enableConversionLinker":"true","enableProductReporting":"false","conversionValue":"1","enableEnhancedConversion":"true","cssProvidedEnhancedConversionValue":"{{User Data - form_send}}","conversionCookiePrefix":"_gcl","enableShippingData":"false","conversionId":"{{ID - Google Ads}}","conversionLabel":"yauiCOv-j4wYELOansMD","rdp":"false"},"audit":{"platform":"Google Ads","category":"Conversão (Formulário de Bolsas)","whereFires":"Evento customizado \"form_send\" onde form_name contém \"Bolsas\"","statusAudit":"Inativa na Prática (0 Disparos)","severity":"critical","businessTitle":"Conversão \"Ver Bolsas de Estudo\" (Google Ads) espera evento que não existe","didacticSummary":"Está configurada para disparar quando o site emitir o evento \"form_send\" no dataLayer. Porém, a auditoria de 30 dias no GA4 provou que o site NÃO emite o evento \"form_send\" (0 eventos no mês)! Os formulários atuais são do RD Station e emitem \"RD Formulario Embutido\" direto via gtag.","technicalDiagnosis":"Google Ads Conversion (label=yauiCOv-j4wYELOansMD, Enhanced Conversions={{User Data - form_send}}) no Trigger #54 (customEvent _event equals \"form_send\" AND {{DL - form_name}} contains \"Bolsas\").","duplicateCheck":"0 disparos em novembro.","latencyImpact":"Zero.","paramAudit":"Variáveis {{DL - email}} e {{DL - tel}} ficam vazias porque o push form_send não ocorre.","recommendation":"Conectar um listener de submissão dos formulários RD Station / widget de bolsas para emitir o dataLayer.push({event: \"form_send\", form_name: \"Bolsas\", email, tel}) padronizado."}},{"id":"48","name":"GA4 - Consulta Bolsas de Estudo - bolsas_consulta","type":"gaawe","paused":false,"firingTriggers":[{"id":"54","name":"Event - form_send - Bolsas de Estudo","type":"customEvent","conditions":"{{DL - form_name}} [contains] \"Bolsas\" AND {{_event}} [equals] \"form_send\""}],"blockingTriggers":[],"params":{"sendEcommerceData":"false","enhancedUserId":"false","eventName":"bolsas_consulta","measurementIdOverride":"{{GTAG G-D401VS4BDB}}"},"audit":{"platform":"GA4","category":"Conversão (Formulário de Bolsas)","whereFires":"Evento customizado \"form_send\" onde form_name contém \"Bolsas\"","statusAudit":"Descompasso GTM vs. GA4 (0 Disparos)","severity":"critical","businessTitle":"Evento GA4 \"bolsas_consulta\" nunca dispara E tem nome diferente da Conversão do GA4","didacticSummary":"Duplo erro: (1) Esta tag espera o evento \"form_send\" que o site não dispara (0 eventos em novembro); (2) Ela tenta enviar para o GA4 o nome \"bolsas_consulta\", mas lá dentro do painel Admin do GA4 do Blog do Enem a conversão oficial foi cadastrada com outro nome: \"formulario_bolsas_estudos\"!","technicalDiagnosis":"GA4 Event (eventName=bolsas_consulta, measurementId={{GTAG G-D401VS4BDB}}) no Trigger #54 (form_send + Bolsas). Já em properties/249454044/keyEvents, o Key Event registrado chama-se \"formulario_bolsas_estudos\".","duplicateCheck":"0 disparos em novembro para ambos os nomes!","latencyImpact":"Zero.","paramAudit":"Nenhum parâmetro enviado.","recommendation":"Alinhar a taxonomia: fazer o widget de bolsas disparar o dataLayer e unificar o nome do evento entre GTM e Key Events do GA4."}},{"id":"49","name":"G-D401VS4BDB","type":"googtag","paused":false,"firingTriggers":[{"id":"2147479573","name":"Initialization - All Pages","type":"init","conditions":"Dispara na inicialização antes de qualquer outra tag"}],"blockingTriggers":[],"params":{"tagId":"G-D401VS4BDB"},"audit":{"platform":"GA4","category":"Configuração Base","whereFires":"Inicialização de todas as páginas (Initialization)","statusAudit":"Duplicada com HTML Hardcoded","severity":"warning","businessTitle":"Tag Principal do GA4 (G-D401VS4BDB) carregada no GTM E também fixa no código-fonte","didacticSummary":"O GTM inicializa o GA4 do Blog do Enem (G-D401VS4BDB) através desta Tag #49. Porém, o Cesare descobriu que o código HTML do WordPress do Blog do Enem TAMBÉM carrega o script gtag.js do G-D401VS4BDB (com \"is_legacy_loaded: true\") E ainda carrega o GA4 do Curso Enem Gratuito (G-HP34CL9WF4) por fora do GTM!","technicalDiagnosis":"Google Tag (tagId=G-D401VS4BDB) no Trigger Initialization (2147479573). No HTML do site, há chamadas diretas a googletagmanager.com/gtag/js?id=G-D401VS4BDB e gtag/js?id=G-HP34CL9WF4.","duplicateCheck":"O gtag.js de G-HP34CL9WF4 no código-fonte do Blog do Enem contaminou o GA4 do Curso Enem com 11.388 page_views e 8.219 leads RD em novembro!","latencyImpact":"Médio (múltiplos scripts gtag/destination carregados no head).","paramAudit":"Sem parâmetros globais.","recommendation":"Remover do código-fonte (WordPress/Plugins) do Blog do Enem as chamadas hardcoded para G-HP34CL9WF4 e G-D401VS4BDB, mantendo o controle 100% centralizado no GTM."}},{"id":"50","name":"Google Analytics evento do GA4","type":"gaawe","paused":true,"firingTriggers":[{"id":"2147479553","name":"All Pages (Page View)","type":"pageview","conditions":"Dispara em todas as páginas no carregamento do GTM"}],"blockingTriggers":[],"params":{"sendEcommerceData":"false","enhancedUserId":"false","eventName":"page_view","measurementIdOverride":"G-D401VS4BDB"},"audit":{"platform":"GA4","category":"Visualização de Página (Pausada)","whereFires":"Desativada (Pausada no GTM)","statusAudit":"Pausada Corretamente","severity":"ok","businessTitle":"Tag manual de page_view pausada para evitar duplicidade com a Tag #49","didacticSummary":"Tag de evento page_view que foi pausada porque a Tag #49 (Google Tag) já envia page_view automaticamente.","technicalDiagnosis":"GA4 Event (eventName=page_view) pausada.","duplicateCheck":"Evitou page_view duplo.","latencyImpact":"Zero.","paramAudit":"N/A.","recommendation":"Pode ser excluída na limpeza do contêiner."}},{"id":"52","name":"[Google Ads] Conversão - Curso Enem Gratuito","type":"awct","paused":false,"firingTriggers":[{"id":"51","name":"eec.purchase - Curso Enem Gratuito","type":"customEvent","conditions":"{{Page URL}} [startsWith] \"https://cursoenemgratuito.com.br/confirmar-cadastro\" AND {{_event}} [equals] \"eec.purchase\""}],"blockingTriggers":[],"params":{"enableNewCustomerReporting":"false","enableConversionLinker":"true","enableProductReporting":"false","enableEnhancedConversion":"false","conversionCookiePrefix":"_gcl","enableShippingData":"false","conversionId":"946310451","conversionLabel":"QsdICJ67zL0ZELOansMD","rdp":"false"},"audit":{"platform":"Google Ads","category":"Conversão Cruzada (Curso Enem)","whereFires":"NUNCA DISPARA (Exige URL cursoenemgratuito.com.br dentro do GTM do Blog!)","statusAudit":"Regra Impossível (Domínio Errado)","severity":"critical","businessTitle":"Tag de Conversão do Curso Enem colocada dentro do GTM do Blog do Enem","didacticSummary":"Esta tag está dentro do GTM do Blog do Enem (GTM-TX7JCB), mas o gatilho dela exige que o endereço da página comece com \"https://cursoenemgratuito.com.br/confirmar-cadastro\" E dispare o evento antigo \"eec.purchase\". Como o GTM do Blog do Enem não roda no site do Curso Enem, essa tag jamais pode disparar!","technicalDiagnosis":"Google Ads Conversion (946310451 / QsdICJ67zL0ZELOansMD) vinculada ao Trigger #51 ({{Page URL}} startsWith \"https://cursoenemgratuito.com.br/confirmar-cadastro\" AND {{_event}} equals \"eec.purchase\").","duplicateCheck":"Totalmente inoperante.","latencyImpact":"Zero.","paramAudit":"N/A.","recommendation":"Remover do GTM do Blog do Enem (a conversão de cadastro do Curso Enem já é medida lá no GTM-WDNDPZHS pela Tag #11)."}},{"id":"53","name":"Tag do Google AW-946310451","type":"googtag","paused":false,"firingTriggers":[{"id":"2147479573","name":"Initialization - All Pages","type":"init","conditions":"Dispara na inicialização antes de qualquer outra tag"}],"blockingTriggers":[],"params":{"tagId":"AW-946310451"},"audit":{"platform":"Google Ads","category":"Configuração Base","whereFires":"Inicialização de todas as páginas (Initialization)","statusAudit":"Saudável","severity":"ok","businessTitle":"Tag de Inicialização Oficial do Google Ads (AW-946310451)","didacticSummary":"Inicializa corretamente a conta de Google Ads (AW-946310451) em todas as páginas do Blog do Enem. É por existir esta tag que a Tag #28 (que dispara conversão em todas as páginas) deve ser pausada imediatamente.","technicalDiagnosis":"Google Tag (tagId=AW-946310451) no Trigger Initialization (2147479573).","duplicateCheck":"Conflita com a Tag #28.","latencyImpact":"Baixo.","paramAudit":"Configuração padrão.","recommendation":"Manter ativa como única tag base do Google Ads."}},{"id":"57","name":"GA4 - Envio de Formulário - form_send","type":"gaawe","paused":false,"firingTriggers":[{"id":"56","name":"Event - form_send - Geral","type":"customEvent","conditions":"{{_event}} [equals] \"form_send\""}],"blockingTriggers":[],"params":{"sendEcommerceData":"false","enhancedUserId":"false","eventSettingsTable":[{"type":"map","map":[{"type":"template","key":"parameter","value":"form_name"},{"type":"template","key":"parameterValue","value":"{{DL - form_name}}"}]}],"eventName":"form_send","measurementIdOverride":"{{GTAG G-D401VS4BDB}}"},"audit":{"platform":"GA4","category":"Conversão (Formulários Gerais)","whereFires":"Evento customizado \"form_send\"","statusAudit":"Inativa na Prática + Sem Dimensão GA4","severity":"critical","businessTitle":"Evento GA4 \"form_send\" não dispara (0 hits) e parâmetro \"form_name\" não existe no GA4","didacticSummary":"Deveria registrar qualquer envio de formulário no Blog do Enem enviando o nome do formulário (\"form_name\"). Porém, o site não dispara o evento \"form_send\" no dataLayer (0 registros no mês) e o parâmetro \"form_name\" não foi cadastrado nas Dimensões Personalizadas do GA4 (ficaria invisível nos relatórios).","technicalDiagnosis":"GA4 Event (eventName=form_send) no Trigger #56 (_event equals \"form_send\"). Envia parâmetro form_name={{DL - form_name}}. Em properties/249454044/customDimensions só existem event_category e event_label.","duplicateCheck":"Os formulários reais do site (RD Station) estão disparando o evento \"RD Formulario Embutido\" direto via script do RD.","latencyImpact":"Zero.","paramAudit":"form_name não registrado como Custom Dimension em properties/249454044.","recommendation":"Cadastrar form_name nas Dimensões Personalizadas do GA4 e integrar o callback dos formulários RD Station ao dataLayer."}},{"id":"64","name":"GA4 - Clique em postagens internas - select_post","type":"gaawe","paused":false,"firingTriggers":[{"id":"62","name":"Blog - Click - Post Leia Mais","type":"linkClick","conditions":"{{Click Classes}} [contains] \"btn-read-more\""}],"blockingTriggers":[],"params":{"sendEcommerceData":"false","enhancedUserId":"false","eventSettingsTable":[{"type":"map","map":[{"type":"template","key":"parameter","value":"clicked_post"},{"type":"template","key":"parameterValue","value":"{{Título Blog Clicado - JS}}"}]}],"eventName":"internal_post_click","measurementIdOverride":"{{GTAG G-D401VS4BDB}}"},"audit":{"platform":"GA4","category":"Engajamento Editorial","whereFires":"Clique em link com classe CSS \"btn-read-more\"","statusAudit":"Gatilho Quebrado (0 Disparos)","severity":"warning","businessTitle":"Clique em Postagens Internas (\"Leia Mais\") com classe CSS inexistente (0 disparos)","didacticSummary":"Foi criada para medir cliques no botão \"Leia Mais\" das matérias do Blog. Porém, procura a classe CSS \"btn-read-more\" que não existe no tema atual do Blog, resultando em ZERO disparos no mês inteiro. Além disso, o nome da tag diz \"select_post\", o evento enviado é \"internal_post_click\" e o parâmetro \"clicked_post\" não está cadastrado no GA4.","technicalDiagnosis":"GA4 Event (eventName=internal_post_click, param clicked_post={{Título Blog Clicado - JS}}) no Trigger #62 (linkClick onde {{Click Classes}} contains \"btn-read-more\"). 0 eventos registrados em properties/249454044.","duplicateCheck":"0 disparos.","latencyImpact":"Zero.","paramAudit":"clicked_post usa {{Click URL}}.split(\"/\")[3] e não está registrado como Custom Dimension no GA4.","recommendation":"Atualizar o seletor CSS para os cards reais de matérias do tema atual do Blog e registrar clicked_post no GA4."}},{"id":"68","name":"GA4 - Clique Banners - view_promotion","type":"gaawe","paused":false,"firingTriggers":[{"id":"67","name":"Blog - Click - Banner","type":"linkClick","conditions":"{{Click Text}} [contains] \"banners\""}],"blockingTriggers":[],"params":{"sendEcommerceData":"false","enhancedUserId":"false","eventSettingsTable":[{"type":"map","map":[{"type":"template","key":"parameter","value":"banner_link"},{"type":"template","key":"parameterValue","value":"{{Banner Link - JS}}"}]}],"eventName":"banner_click","measurementIdOverride":"{{GTAG G-D401VS4BDB}}"},"audit":{"platform":"GA4","category":"Monetização / Banners Internos","whereFires":"Clique em link cujo texto visível contenha a palavra \"banners\"","statusAudit":"Gatilho Quebrado (0 Disparos)","severity":"warning","businessTitle":"Clique em Banners procura a palavra \"banners\" no texto do link (0 disparos)","didacticSummary":"O nome da tag diz \"Clique Banners - view_promotion\", ela envia o evento \"banner_click\", mas o gatilho exige que o TEXTO do link clicado contenha a palavra \"banners\" ({{Click Text}} contains \"banners\"). Como banners são imagens (sem a palavra \"banners\" escrita em texto), a tag teve ZERO disparos no mês!","technicalDiagnosis":"GA4 Event (eventName=banner_click, param banner_link={{Banner Link - JS}}) no Trigger #67 (linkClick onde {{Click Text}} contains \"banners\"). 0 eventos registrados em properties/249454044.","duplicateCheck":"O plugin TagFlex já dispara direto no código-fonte os eventos \"Visualizou TagFlex\", \"Click TagFlex\" e \"Click Modal Desktop\".","latencyImpact":"Zero.","paramAudit":"banner_link não está registrado como Custom Dimension no GA4.","recommendation":"Trocar a condição do gatilho de {{Click Text}} para seletor CSS do container de banner (ou {{Click URL}}) e padronizar no evento nativo select_promotion."}},{"id":"83","name":"VITRU-blog-do-enem-notas-de-corte-simulador-sisu","type":"flc","paused":false,"firingTriggers":[{"id":"86","name":"Trigger-VITRU-blog-do-enem-notas-de-corte-simulador-sisu","type":"linkClick","conditions":"{{Click Text}} [contains] \"Simular agora\""}],"blockingTriggers":[],"params":{"enableConversionLinker":"true","customVariable":[{"type":"map","map":[{"type":"template","key":"key","value":"u1"},{"type":"template","key":"value","value":"{{Page Path}}"}]}],"groupTag":"blog-0","useImageTag":"false","activityTag":"vitru003","ordinalType":"STANDARD","advertiserId":"14920178"},"audit":{"platform":"Floodlight CM360","category":"Micro-Conversão (Simulador SiSU)","whereFires":"Clique em link contendo o texto \"Simular agora\"","statusAudit":"Gatilho Frágil (Texto)","severity":"info","businessTitle":"Floodlight de Clique para o Simulador SiSU","didacticSummary":"Mede cliques em botões com texto \"Simular agora\" dentro dos artigos de Notas de Corte do Blog do Enem.","technicalDiagnosis":"Floodlight Counter (groupTag=blog-0, u1={{Page Path}}) no Trigger #86 (linkClick onde {{Click Text}} contains \"Simular agora\").","duplicateCheck":"Sem duplicidade.","latencyImpact":"Baixo.","paramAudit":"Envia u1={{Page Path}}.","recommendation":"Adicionar também condição de Click URL contains \"simulador\" para capturar cliques mesmo quando o texto do botão variar."}},{"id":"84","name":"VITRU-blog-do-enem-all-Videos-50","type":"flc","paused":false,"firingTriggers":[{"id":"87","name":"Trigger-VITRU-blog-do-enem-all-Videos-50","type":"youTubeVideo","conditions":"All Events / Sem filtro adicional"}],"blockingTriggers":[],"params":{"enableConversionLinker":"true","customVariable":[{"type":"map","map":[{"type":"template","key":"key","value":"u1"},{"type":"template","key":"value","value":"{{Page Path}}"}]}],"groupTag":"blog-0","useImageTag":"false","activityTag":"vitru000","ordinalType":"STANDARD","advertiserId":"14920178"},"audit":{"platform":"Floodlight CM360","category":"Engajamento em Vídeo","whereFires":"Vídeos do YouTube no Blog assistidos até 50%","statusAudit":"Saudável","severity":"ok","businessTitle":"Floodlight de Vídeo 50% no Blog do Enem","didacticSummary":"Registra quando o leitor assiste metade de um vídeo do YouTube incorporado nas matérias do Blog.","technicalDiagnosis":"Floodlight Counter (groupTag=blog-0) no Trigger #87 (youTubeVideo 50%).","duplicateCheck":"Par com a Tag #85 (100%).","latencyImpact":"Baixo.","paramAudit":"Envia u1={{Page Path}}.","recommendation":"Manter ativa."}},{"id":"85","name":"VITRU-blog-do-enem-all-Videos-100","type":"flc","paused":false,"firingTriggers":[{"id":"88","name":"Trigger-VITRU-blog-do-enem-all-Videos-100","type":"youTubeVideo","conditions":"All Events / Sem filtro adicional"}],"blockingTriggers":[],"params":{"enableConversionLinker":"true","customVariable":[{"type":"map","map":[{"type":"template","key":"key","value":"u1"},{"type":"template","key":"value","value":"{{Page Path}}"}]}],"groupTag":"blog-0","useImageTag":"false","activityTag":"vitru001","ordinalType":"STANDARD","advertiserId":"14920178"},"audit":{"platform":"Floodlight CM360","category":"Engajamento em Vídeo","whereFires":"Vídeos do YouTube no Blog assistidos até 100%","statusAudit":"Saudável","severity":"ok","businessTitle":"Floodlight de Vídeo 100% no Blog do Enem","didacticSummary":"Registra quando o leitor assiste até o fim um vídeo do YouTube incorporado no Blog.","technicalDiagnosis":"Floodlight Counter (groupTag=blog-0) no Trigger #88 (youTubeVideo 100%).","duplicateCheck":"Complementar à Tag #84.","latencyImpact":"Baixo.","paramAudit":"Envia u1={{Page Path}}.","recommendation":"Manter ativa."}},{"id":"93","name":"VITRU-blog-do-enem-all-pages","type":"flc","paused":false,"firingTriggers":[{"id":"94","name":"Trigger-VITRU-blog-do-enem-all-pages-v1","type":"pageview","conditions":"{{Page Path}} [contains] \"/\""}],"blockingTriggers":[],"params":{"enableConversionLinker":"true","customVariable":[{"type":"map","map":[{"type":"template","key":"key","value":"u1"},{"type":"template","key":"value","value":"{{Page Path}}"}]}],"groupTag":"all-p0","useImageTag":"false","activityTag":"vitru0","ordinalType":"STANDARD","advertiserId":"14920178"},"audit":{"platform":"Floodlight CM360","category":"Audiência / Tráfego Geral","whereFires":"Todas as páginas do Blog do Enem","statusAudit":"Saudável","severity":"ok","businessTitle":"Floodlight de Audiência Geral (All Pages) do Blog do Enem","didacticSummary":"Alimenta as audiências de mídia paga (CM360/DV360) com todas as matérias visitadas pelos estudantes no Blog do Enem.","technicalDiagnosis":"Floodlight Counter (DC-14920178, groupTag=all-p0, cat=vitru0) no Trigger #94 ({{Page Path}} contains \"/\").","duplicateCheck":"Opera corretamente.","latencyImpact":"Médio (~155ms).","paramAudit":"Envia u1={{Page Path}}.","recommendation":"Manter ativa."}},{"id":"95","name":"VITRU-blog-do-enem-home-page-conversao","type":"flc","paused":false,"firingTriggers":[{"id":"98","name":"Trigger-VITRU-blog-do-enem-home-page-conversao","type":"pageview","conditions":"{{Page Path}} [equals] \"/\""}],"blockingTriggers":[],"params":{"enableConversionLinker":"true","customVariable":[{"type":"map","map":[{"type":"template","key":"key","value":"u1"},{"type":"template","key":"value","value":"{{Page Path}}"}]}],"groupTag":"blog-0","useImageTag":"false","activityTag":"vitru0","ordinalType":"STANDARD","advertiserId":"14920178"},"audit":{"platform":"Floodlight CM360","category":"Conversão / Mídia Paga","whereFires":"Home (/) — no simples carregamento da capa do Blog","statusAudit":"Disparo Indevido","severity":"critical","businessTitle":"Floodlight de Conversão da Home disparando sem ação do leitor","didacticSummary":"Idêntico ao erro da Tag #4 do Curso Enem: foi batizada como \"home-page-conversao\", mas dispara simplesmente ao abrir a capa do Blog do Enem ({{Page Path}} equals \"/\"), contabilizando qualquer visita à Home como conversão.","technicalDiagnosis":"Floodlight Counter (DC-14920178, groupTag=blog-0, cat=vitru0) no Trigger #98 (pageview onde {{Page Path}} equals \"/\").","duplicateCheck":"Dispara junto com a Tag #93 (All Pages) na abertura da Home.","latencyImpact":"Médio.","paramAudit":"Envia u1=\"/\".","recommendation":"Alterar o gatilho para disparar apenas em conversão real (envio de formulário RD Station ou clique em CTA de Bolsas/Inscrição)."}},{"id":"96","name":"VITRU-blog-do-enem-home-page-visita-engajada","type":"flc","paused":false,"firingTriggers":[{"id":"99","name":"Trigger-VITRU-blog-do-enem-home-page-visita-engajada-v1","type":"scrollDepth","conditions":"{{Page Path}} [equals] \"/\""}],"blockingTriggers":[],"params":{"enableConversionLinker":"true","customVariable":[{"type":"map","map":[{"type":"template","key":"key","value":"u1"},{"type":"template","key":"value","value":"{{Page Path}}"}]}],"groupTag":"blog-0","useImageTag":"false","activityTag":"vitru00","ordinalType":"STANDARD","advertiserId":"14920178"},"audit":{"platform":"Floodlight CM360","category":"Engajamento","whereFires":"Rolagem (Scroll) na Home do Blog (\"/\")","statusAudit":"Saudável","severity":"ok","businessTitle":"Floodlight de Visita Engajada na Home do Blog","didacticSummary":"Mede leitores que rolam a página inicial do Blog do Enem.","technicalDiagnosis":"Floodlight Counter no Trigger #99 (scrollDepth em {{Page Path}} equals \"/\").","duplicateCheck":"Sem duplicidade.","latencyImpact":"Baixo.","paramAudit":"Envia u1=\"/\".","recommendation":"Manter ativa."}},{"id":"97","name":"VITRU-blog-do-enem-download-provas-enem","type":"flc","paused":false,"firingTriggers":[{"id":"100","name":"Trigger-VITRU-blog-do-enem-download-provas-enem-v1","type":"linkClick","conditions":"{{Click Element}} [cssSelector] \"td:nth-child(2) strong a\" AND {{Click Text}} [contains] \"Clique aqui\""}],"blockingTriggers":[],"params":{"enableConversionLinker":"true","customVariable":[{"type":"map","map":[{"type":"template","key":"key","value":"u1"},{"type":"template","key":"value","value":"{{Page Path}}"}]}],"groupTag":"blog-0","useImageTag":"false","activityTag":"vitru002","ordinalType":"STANDARD","advertiserId":"14920178"},"audit":{"platform":"Floodlight CM360","category":"Micro-Conversão (Conteúdo)","whereFires":"Tabelas de Download de Provas do Enem (Clique em \"Clique aqui\")","statusAudit":"Gatilho Frágil (DOM)","severity":"warning","businessTitle":"Floodlight de Download de Provas preso a seletor de tabela e texto \"Clique aqui\"","didacticSummary":"Mesma regra frágil da Tag #8 do Curso Enem: exige que o link esteja na segunda coluna de uma tabela HTML e contenha o texto \"Clique aqui\".","technicalDiagnosis":"Floodlight Counter no Trigger #100 ({{Click Element}} matches CSS \"td:nth-child(2) strong a\" AND {{Click Text}} contains \"Clique aqui\").","duplicateCheck":"Sem duplicidade.","latencyImpact":"Baixo.","paramAudit":"Envia u1={{Page Path}}.","recommendation":"Trocar o gatilho para monitorar cliques em links de arquivos (.pdf, .zip) ou classe semântica de download."}}],"triggers":[{"id":"20","name":"Uniasselvi - Apenas links","type":"linkClick","conditions":"{{Click URL}} [contains] \"vempra.uniasselvi.com.br/\" AND {{Click URL}} [contains] \"blogdoenem.uniasselvi.com.br/\" AND {{Page URL}} [matchRegex] \".*\"","isOrphan":false},{"id":"23","name":"Click","type":"click","conditions":"All Events / Sem filtro adicional","isOrphan":true},{"id":"26","name":"Página Inicial","type":"pageview","conditions":"{{Page Path}} [equals] \"/\"","isOrphan":true},{"id":"29","name":"Todas as paginas","type":"pageview","conditions":"All Events / Sem filtro adicional","isOrphan":true},{"id":"34","name":"Click bolsas","type":"click","conditions":"{{Click Classes}} [contains] \"_button_5ll53_1\"","isOrphan":false},{"id":"36","name":"click CSS selector options_18j6m_112","type":"click","conditions":"{{Click Element}} [cssSelector] \"div > form > div._app__form__options_18j6m_112 > button > span\"","isOrphan":true},{"id":"39","name":"click classes - _button_5ll53_1","type":"click","conditions":"{{Click Classes}} [contains] \"_button_5ll53_1\"","isOrphan":true},{"id":"40","name":"click classes - _button-icon_5ll53_25","type":"click","conditions":"{{Click Classes}} [contains] \"_button-icon_5ll53_25\"","isOrphan":true},{"id":"41","name":"click text - Quero ver as bolsas","type":"click","conditions":"{{Click Text}} [equals] \"Quero ver as bolsas\"","isOrphan":true},{"id":"42","name":"click CSS selector options_1d46e_112","type":"click","conditions":"{{Click Element}} [cssSelector] \"div > form > div._app__form__options_1d46e_112 > button > span\"","isOrphan":true},{"id":"43","name":"click CSS selector options_1d46e_119","type":"click","conditions":"{{Click Element}} [cssSelector] \"div > form > div._app__form__options_1d46e_119 > button > span\"","isOrphan":true},{"id":"44","name":"click CSS selector options_18j6m_119","type":"click","conditions":"{{Click Element}} [cssSelector] \"div > form > div._app__form__options_18j6m_119> button > span\"","isOrphan":true},{"id":"51","name":"eec.purchase - Curso Enem Gratuito","type":"customEvent","conditions":"{{Page URL}} [startsWith] \"https://cursoenemgratuito.com.br/confirmar-cadastro\" AND {{_event}} [equals] \"eec.purchase\"","isOrphan":false},{"id":"54","name":"Event - form_send - Bolsas de Estudo","type":"customEvent","conditions":"{{DL - form_name}} [contains] \"Bolsas\" AND {{_event}} [equals] \"form_send\"","isOrphan":false},{"id":"56","name":"Event - form_send - Geral","type":"customEvent","conditions":"{{_event}} [equals] \"form_send\"","isOrphan":false},{"id":"62","name":"Blog - Click - Post Leia Mais","type":"linkClick","conditions":"{{Click Classes}} [contains] \"btn-read-more\"","isOrphan":false},{"id":"67","name":"Blog - Click - Banner","type":"linkClick","conditions":"{{Click Text}} [contains] \"banners\"","isOrphan":false},{"id":"86","name":"Trigger-VITRU-blog-do-enem-notas-de-corte-simulador-sisu","type":"linkClick","conditions":"{{Click Text}} [contains] \"Simular agora\"","isOrphan":false},{"id":"87","name":"Trigger-VITRU-blog-do-enem-all-Videos-50","type":"youTubeVideo","conditions":"All Events / Sem filtro adicional","isOrphan":false},{"id":"88","name":"Trigger-VITRU-blog-do-enem-all-Videos-100","type":"youTubeVideo","conditions":"All Events / Sem filtro adicional","isOrphan":false},{"id":"94","name":"Trigger-VITRU-blog-do-enem-all-pages-v1","type":"pageview","conditions":"{{Page Path}} [contains] \"/\"","isOrphan":false},{"id":"98","name":"Trigger-VITRU-blog-do-enem-home-page-conversao","type":"pageview","conditions":"{{Page Path}} [equals] \"/\"","isOrphan":false},{"id":"99","name":"Trigger-VITRU-blog-do-enem-home-page-visita-engajada-v1","type":"scrollDepth","conditions":"{{Page Path}} [equals] \"/\"","isOrphan":false},{"id":"100","name":"Trigger-VITRU-blog-do-enem-download-provas-enem-v1","type":"linkClick","conditions":"{{Click Element}} [cssSelector] \"td:nth-child(2) strong a\" AND {{Click Text}} [contains] \"Clique aqui\"","isOrphan":false},{"id":"2147479553","name":"All Pages (Page View)","type":"pageview","conditions":"Dispara em todas as páginas no carregamento do GTM","isOrphan":false},{"id":"2147479573","name":"Initialization - All Pages","type":"init","conditions":"Dispara na inicialização antes de qualquer outra tag","isOrphan":false},{"id":"2147479572","name":"Consent Initialization - All Pages","type":"consentInit","conditions":"Inicialização de consentimento","isOrphan":false}],"variables":[{"id":"3","name":"GA ID Blog do Enem","type":"gas","params":{"cookieDomain":"auto","doubleClick":"false","setTrackerName":"false","useDebugVersion":"false","useHashAutoLink":"false","decorateFormsAutoLink":"false","enableLinkId":"false","enableEcommerce":"false","trackingId":"UA-30859111-1"}},{"id":"6","name":"Texto do elemento","type":"aev","params":{"setDefaultValue":"false","varType":"TEXT"}},{"id":"19","name":"Uniasselvi - Variável","type":"aev","params":{"setDefaultValue":"false","varType":"URL","component":"IS_OUTBOUND","affiliatedDomains":"vempra.uniasselvi.com.br"}},{"id":"31","name":"GA - NSC","type":"gas","params":{"cookieDomain":"auto","doubleClick":"false","setTrackerName":"false","useDebugVersion":"false","useHashAutoLink":"false","decorateFormsAutoLink":"false","enableLinkId":"false","enableEcommerce":"false","trackingId":"UA-133190190-1"}},{"id":"37","name":"ID - Google Ads","type":"c","params":{"value":"946310451"}},{"id":"45","name":"UA-30859111-1","type":"gas","params":{"cookieDomain":"auto","doubleClick":"false","setTrackerName":"false","useDebugVersion":"false","useHashAutoLink":"false","decorateFormsAutoLink":"false","enableLinkId":"false","enableEcommerce":"false","trackingId":"UA-30859111-1"}},{"id":"55","name":"DL - form_name","type":"v","params":{"dataLayerVersion":"2","setDefaultValue":"false","name":"form_name"}},{"id":"58","name":"DL - email","type":"v","params":{"dataLayerVersion":"2","setDefaultValue":"false","name":"email"}},{"id":"59","name":"DL - tel","type":"v","params":{"dataLayerVersion":"2","setDefaultValue":"false","name":"tel"}},{"id":"60","name":"JS - tel + international code","type":"jsm","params":{"javascript":"function(){\n  return \"+55\" + {{DL - tel}}\n}"}},{"id":"61","name":"User Data - form_send","type":"awec","params":{"mode":"MANUAL","phone_number":"{{JS - tel + international code}}","email":"{{DL - email}}"}},{"id":"63","name":"Título Blog Clicado - JS","type":"jsm","params":{"javascript":"function(){\n  return {{Click URL}}.split('/')[3]\n}"}},{"id":"65","name":"GTAG G-D401VS4BDB","type":"c","params":{"value":"G-D401VS4BDB"}},{"id":"66","name":"Banner Link - JS","type":"jsm","params":{"javascript":"function(){\n  return {{Click URL}}.split('/')[2] + '/' + {{Click URL}}.split('/')[3]\n}"}}],"history":[{"versionId":"47","name":"Versão 47","description":"","fingerprint":"1718227284875","publishedAt":"2024-06-12T21:21:24.875Z","tagCount":11,"activeTagCount":8,"pausedTagCount":3,"triggerCount":12,"variableCount":6,"tagsSummary":[{"id":"21","name":"Uniasselvi - External Link Event","type":"ua","paused":true,"triggers":["20"]},{"id":"27","name":"Vinculador de conversões","type":"gclidw","paused":false,"triggers":["2147479553"]},{"id":"28","name":"[Google Ads] Tag base","type":"awct","paused":false,"triggers":["2147479553"]},{"id":"30","name":"GA4 - NSC","type":"googtag","paused":false,"triggers":["2147479553"]},{"id":"32","name":"IVC - NSC","type":"html","paused":false,"triggers":["2147479553"]},{"id":"35","name":"[Google Ads] Bolsas ENEM","type":"awct","paused":false,"triggers":["34"]},{"id":"38","name":"[Google Ads] Ver Bolsas de Estudo","type":"awct","paused":false,"triggers":["36","39","40","41","42","43","44"]},{"id":"46","name":"[GA UA] - formulario_bolsas_estudos","type":"ua","paused":true,"triggers":["40","39","36","44","42","43","41"]},{"id":"48","name":"[GA4] - Conversão formulario_bolsas_estudos","type":"gaawe","paused":false,"triggers":["40","39","36","44","42","43","41"]},{"id":"49","name":"G-D401VS4BDB","type":"googtag","paused":false,"triggers":["2147479573"]},{"id":"50","name":"Google Analytics evento do GA4","type":"gaawe","paused":true,"triggers":["2147479553"]}]},{"versionId":"48","name":"criar_conta - Curso Enem Gratuito - GTM","description":"","fingerprint":"1719405026732","publishedAt":"2024-06-26T12:30:26.732Z","tagCount":12,"activeTagCount":9,"pausedTagCount":3,"triggerCount":13,"variableCount":6,"tagsSummary":[{"id":"21","name":"Uniasselvi - External Link Event","type":"ua","paused":true,"triggers":["20"]},{"id":"27","name":"Vinculador de conversões","type":"gclidw","paused":false,"triggers":["2147479553"]},{"id":"28","name":"[Google Ads] Tag base","type":"awct","paused":false,"triggers":["2147479553"]},{"id":"30","name":"GA4 - NSC","type":"googtag","paused":false,"triggers":["2147479553"]},{"id":"32","name":"IVC - NSC","type":"html","paused":false,"triggers":["2147479553"]},{"id":"35","name":"[Google Ads] Bolsas ENEM","type":"awct","paused":false,"triggers":["34"]},{"id":"38","name":"[Google Ads] Ver Bolsas de Estudo","type":"awct","paused":false,"triggers":["36","39","40","41","42","43","44"]},{"id":"46","name":"[GA UA] - formulario_bolsas_estudos","type":"ua","paused":true,"triggers":["40","39","36","44","42","43","41"]},{"id":"48","name":"[GA4] - Conversão formulario_bolsas_estudos","type":"gaawe","paused":false,"triggers":["40","39","36","44","42","43","41"]},{"id":"49","name":"G-D401VS4BDB","type":"googtag","paused":false,"triggers":["2147479573"]},{"id":"50","name":"Google Analytics evento do GA4","type":"gaawe","paused":true,"triggers":["2147479553"]},{"id":"52","name":"[Google Ads] Conversão - Curso Enem Gratuito","type":"awct","paused":false,"triggers":["51"]}]},{"versionId":"49","name":"FloodLight Instaladas","description":"VITRU-blog-do-enem-all-pages\nVITRU-blog-do-enem-home-page-conversao\nVITRU-blog-do-enem-home-page-visita-engajada\nVITRU-blog-do-enem-download-provas-enem","fingerprint":"1776463706117","publishedAt":"2026-04-17T22:08:26.117Z","tagCount":22,"activeTagCount":20,"pausedTagCount":2,"triggerCount":21,"variableCount":14,"tagsSummary":[{"id":"21","name":"Uniasselvi - External Link Event","type":"ua","paused":true,"triggers":["20"]},{"id":"27","name":"Vinculador de conversões","type":"gclidw","paused":false,"triggers":["2147479553"]},{"id":"28","name":"[Google Ads] Tag base","type":"awct","paused":false,"triggers":["2147479553"]},{"id":"30","name":"GA4 - NSC","type":"googtag","paused":false,"triggers":["2147479553"]},{"id":"32","name":"IVC - NSC","type":"html","paused":false,"triggers":["2147479553"]},{"id":"35","name":"[Google Ads] Bolsas ENEM","type":"awct","paused":false,"triggers":["34"]},{"id":"38","name":"[Google Ads] Ver Bolsas de Estudo","type":"awct","paused":false,"triggers":["54"]},{"id":"48","name":"GA4 - Consulta Bolsas de Estudo - bolsas_consulta","type":"gaawe","paused":false,"triggers":["54"]},{"id":"49","name":"G-D401VS4BDB","type":"googtag","paused":false,"triggers":["2147479573"]},{"id":"50","name":"Google Analytics evento do GA4","type":"gaawe","paused":true,"triggers":["2147479553"]},{"id":"52","name":"[Google Ads] Conversão - Curso Enem Gratuito","type":"awct","paused":false,"triggers":["51"]},{"id":"53","name":"Tag do Google AW-946310451","type":"googtag","paused":false,"triggers":["2147479573"]},{"id":"57","name":"GA4 - Envio de Formulário - form_send","type":"gaawe","paused":false,"triggers":["56"]},{"id":"64","name":"GA4 - Clique em postagens internas - select_post","type":"gaawe","paused":false,"triggers":["62"]},{"id":"68","name":"GA4 - Clique Banners - view_promotion","type":"gaawe","paused":false,"triggers":["67"]},{"id":"71","name":"Blog-enem - VITRU-blog-do-enem-all-pages","type":"flc","paused":false,"triggers":["78"]},{"id":"72","name":"Blog-enem - VITRU-blog-do-enem-home-page-conversao","type":"flc","paused":false,"triggers":["79"]},{"id":"73","name":"Blog-enem - VITRU-blog-do-enem-home-page-visita-engajada","type":"flc","paused":false,"triggers":["80"]},{"id":"74","name":"Blog-enem - VITRU-blog-do-enem-all-Videos-50","type":"flc","paused":false,"triggers":[]},{"id":"75","name":"Blog-enem - VITRU-blog-do-enem-all-Videos-100","type":"flc","paused":false,"triggers":[]},{"id":"76","name":"Blog-enem - VITRU-blog-do-enem-download-provas-enem","type":"flc","paused":false,"triggers":["81"]},{"id":"77","name":"Blog-enem - VITRU-blog-do-enem-notas-de-corte-simulador-sisu","type":"flc","paused":false,"triggers":[]}]},{"versionId":"50","name":"Floodlight","description":"FloodLight reinstaladas","fingerprint":"1778795280081","publishedAt":"2026-05-14T21:48:00.081Z","tagCount":29,"activeTagCount":27,"pausedTagCount":2,"triggerCount":28,"variableCount":14,"tagsSummary":[{"id":"21","name":"Uniasselvi - External Link Event","type":"ua","paused":true,"triggers":["20"]},{"id":"27","name":"Vinculador de conversões","type":"gclidw","paused":false,"triggers":["2147479553"]},{"id":"28","name":"[Google Ads] Tag base","type":"awct","paused":false,"triggers":["2147479553"]},{"id":"30","name":"GA4 - NSC","type":"googtag","paused":false,"triggers":["2147479553"]},{"id":"32","name":"IVC - NSC","type":"html","paused":false,"triggers":["2147479553"]},{"id":"35","name":"[Google Ads] Bolsas ENEM","type":"awct","paused":false,"triggers":["34"]},{"id":"38","name":"[Google Ads] Ver Bolsas de Estudo","type":"awct","paused":false,"triggers":["54"]},{"id":"48","name":"GA4 - Consulta Bolsas de Estudo - bolsas_consulta","type":"gaawe","paused":false,"triggers":["54"]},{"id":"49","name":"G-D401VS4BDB","type":"googtag","paused":false,"triggers":["2147479573"]},{"id":"50","name":"Google Analytics evento do GA4","type":"gaawe","paused":true,"triggers":["2147479553"]},{"id":"52","name":"[Google Ads] Conversão - Curso Enem Gratuito","type":"awct","paused":false,"triggers":["51"]},{"id":"53","name":"Tag do Google AW-946310451","type":"googtag","paused":false,"triggers":["2147479573"]},{"id":"57","name":"GA4 - Envio de Formulário - form_send","type":"gaawe","paused":false,"triggers":["56"]},{"id":"64","name":"GA4 - Clique em postagens internas - select_post","type":"gaawe","paused":false,"triggers":["62"]},{"id":"68","name":"GA4 - Clique Banners - view_promotion","type":"gaawe","paused":false,"triggers":["67"]},{"id":"71","name":"Blog-enem - VITRU-blog-do-enem-all-pages","type":"flc","paused":false,"triggers":["78"]},{"id":"72","name":"Blog-enem - VITRU-blog-do-enem-home-page-conversao","type":"flc","paused":false,"triggers":["79"]},{"id":"73","name":"Blog-enem - VITRU-blog-do-enem-home-page-visita-engajada","type":"flc","paused":false,"triggers":["80"]},{"id":"74","name":"Blog-enem - VITRU-blog-do-enem-all-Videos-50","type":"flc","paused":false,"triggers":[]},{"id":"75","name":"Blog-enem - VITRU-blog-do-enem-all-Videos-100","type":"flc","paused":false,"triggers":[]},{"id":"76","name":"Blog-enem - VITRU-blog-do-enem-download-provas-enem","type":"flc","paused":false,"triggers":["81"]},{"id":"77","name":"Blog-enem - VITRU-blog-do-enem-notas-de-corte-simulador-sisu","type":"flc","paused":false,"triggers":[]},{"id":"83","name":"VITRU-blog-do-enem-notas-de-corte-simulador-sisu","type":"flc","paused":false,"triggers":["86"]},{"id":"84","name":"VITRU-blog-do-enem-all-Videos-50","type":"flc","paused":false,"triggers":["87"]},{"id":"85","name":"VITRU-blog-do-enem-all-Videos-100","type":"flc","paused":false,"triggers":["88"]},{"id":"93","name":"VITRU-blog-do-enem-all-pages","type":"flc","paused":false,"triggers":["94"]},{"id":"95","name":"VITRU-blog-do-enem-home-page-conversao","type":"flc","paused":false,"triggers":["98"]},{"id":"96","name":"VITRU-blog-do-enem-home-page-visita-engajada","type":"flc","paused":false,"triggers":["99"]},{"id":"97","name":"VITRU-blog-do-enem-download-provas-enem","type":"flc","paused":false,"triggers":["100"]}]},{"versionId":"51","name":"Floodlight organizadas na pasta parceiros","description":"","fingerprint":"1778795685043","publishedAt":"2026-05-14T21:54:45.043Z","tagCount":22,"activeTagCount":20,"pausedTagCount":2,"triggerCount":24,"variableCount":14,"tagsSummary":[{"id":"21","name":"Uniasselvi - External Link Event","type":"ua","paused":true,"triggers":["20"]},{"id":"27","name":"Vinculador de conversões","type":"gclidw","paused":false,"triggers":["2147479553"]},{"id":"28","name":"[Google Ads] Tag base","type":"awct","paused":false,"triggers":["2147479553"]},{"id":"30","name":"GA4 - NSC","type":"googtag","paused":false,"triggers":["2147479553"]},{"id":"32","name":"IVC - NSC","type":"html","paused":false,"triggers":["2147479553"]},{"id":"35","name":"[Google Ads] Bolsas ENEM","type":"awct","paused":false,"triggers":["34"]},{"id":"38","name":"[Google Ads] Ver Bolsas de Estudo","type":"awct","paused":false,"triggers":["54"]},{"id":"48","name":"GA4 - Consulta Bolsas de Estudo - bolsas_consulta","type":"gaawe","paused":false,"triggers":["54"]},{"id":"49","name":"G-D401VS4BDB","type":"googtag","paused":false,"triggers":["2147479573"]},{"id":"50","name":"Google Analytics evento do GA4","type":"gaawe","paused":true,"triggers":["2147479553"]},{"id":"52","name":"[Google Ads] Conversão - Curso Enem Gratuito","type":"awct","paused":false,"triggers":["51"]},{"id":"53","name":"Tag do Google AW-946310451","type":"googtag","paused":false,"triggers":["2147479573"]},{"id":"57","name":"GA4 - Envio de Formulário - form_send","type":"gaawe","paused":false,"triggers":["56"]},{"id":"64","name":"GA4 - Clique em postagens internas - select_post","type":"gaawe","paused":false,"triggers":["62"]},{"id":"68","name":"GA4 - Clique Banners - view_promotion","type":"gaawe","paused":false,"triggers":["67"]},{"id":"83","name":"VITRU-blog-do-enem-notas-de-corte-simulador-sisu","type":"flc","paused":false,"triggers":["86"]},{"id":"84","name":"VITRU-blog-do-enem-all-Videos-50","type":"flc","paused":false,"triggers":["87"]},{"id":"85","name":"VITRU-blog-do-enem-all-Videos-100","type":"flc","paused":false,"triggers":["88"]},{"id":"93","name":"VITRU-blog-do-enem-all-pages","type":"flc","paused":false,"triggers":["94"]},{"id":"95","name":"VITRU-blog-do-enem-home-page-conversao","type":"flc","paused":false,"triggers":["98"]},{"id":"96","name":"VITRU-blog-do-enem-home-page-visita-engajada","type":"flc","paused":false,"triggers":["99"]},{"id":"97","name":"VITRU-blog-do-enem-download-provas-enem","type":"flc","paused":false,"triggers":["100"]}]}]};
+
+    function initPage() {
+      // 1. Render 4 KPIs
+      document.getElementById('kpiGrid').innerHTML = SITE.kpis.map(k => `
+        <article class="card">
+          <div class="card-header">
+            <span class="card-title">${k.title}</span>
+            <div class="tooltip-wrap">
+              <button type="button" class="tooltip-btn" aria-label="Explicação didática">?</button>
+              <div class="tooltip-box">
+                <div class="tt-section"><span class="tt-label">Para Negócios (O que é):</span>${k.tooltipBiz}</div>
+                <div class="tt-section"><span class="tt-label">Para Técnicos (Como medimos):</span>${k.tooltipTech}</div>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-val">${k.value}</div>
+          <span class="chip ${k.badgeType}">${k.badge}</span>
+          <div class="kpi-sub">${k.subtitle}</div>
+        </article>
+      `).join('');
+
+      // 2. Render Journey Stepper
+      document.getElementById('stepperContainer').innerHTML = SITE.journeySteps.map((s, idx) => `
+        <button type="button" class="j-node ${idx===0?'active':''}" onclick="selectStep(${idx})" id="jnode-${idx}">
+          <div class="j-node-top">
+            <span class="j-node-num">ETAPA ${s.num}</span>
+            <span class="chip ${s.status}" style="font-size:10.5px;padding:2px 7px;">${s.status==='critical'?'Crítico':'Atenção'}</span>
+          </div>
+          <div class="j-node-name">${s.name}</div>
+          <div class="j-node-route">${s.route.replace('https://','')}</div>
+        </button>
+      `).join('');
+      selectStep(0);
+
+      // 3. Render Diagnostic Cards
+      document.getElementById('diagCardsGrid').innerHTML = SITE.diagnosticsCards.map(d => `
+        <section class="card">
+          <div class="card-header">
+            <span class="chip ${d.badgeType}">${d.badge}</span>
+            <div class="tooltip-wrap">
+              <button type="button" class="tooltip-btn">?</button>
+              <div class="tooltip-box">
+                <div class="tt-section"><span class="tt-label">Explicação Didática:</span>${d.text}</div>
+              </div>
+            </div>
+          </div>
+          <h3 style="font-size:16px;font-weight:800;color:var(--ink-primary);margin-bottom:8px;">${d.title}</h3>
+          <p style="font-size:13.5px;color:var(--ink-secondary);">${d.text}</p>
+        </section>
+      `).join('');
+
+      // 4. Render Tag & Trigger Tables
+      renderTagTable();
+      document.getElementById('triggersTableBody').innerHTML = SITE.triggers.map(tr => `
+        <tr>
+          <td><strong style="color:var(--ink-primary);">${tr.name}</strong> <span class="dev-only code-mono">[Trigger #${tr.id}]</span></td>
+          <td><span class="chip info">${tr.type}</span></td>
+          <td><span class="code-mono">${tr.conditions}</span></td>
+          <td><span class="chip ${tr.isOrphan ? 'critical' : 'ok'}">${tr.isOrphan ? '🚨 Gatilho Órfão (Sem Tag)' : '✅ Em Uso'}</span></td>
+        </tr>
+      `).join('');
+
+      // 5. Render Matrix
+      document.getElementById('matrixTableBody').innerHTML = SITE.strategicMatrix.map(row => `
+        <tr>
+          <td><strong style="color:var(--ink-primary);">${row.area}</strong></td>
+          <td>${row.current}</td>
+          <td>${row.recommendation}</td>
+          <td><strong style="color:var(--status-ok-text);">${row.unlocks}</strong></td>
+        </tr>
+      `).join('');
+
+      // 6. Render Latency & History
+      document.getElementById('latencyContainer').innerHTML = SITE.latencyProfile.map(l => `
+        <div class="jd-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:13.5px;color:var(--ink-primary);">${l.vendor}</strong>
+            <span class="chip ${l.status}">~${l.avgMs} ms</span>
+          </div>
+          <div style="height:7px;background:var(--bg-subtle);border-radius:999px;overflow:hidden;margin-bottom:8px;">
+            <div style="height:100%;width:${Math.min(100, Math.round(l.avgMs / 3.8))}%;background:${l.status==='critical'?'#DC2626':(l.status==='warning'?'#D97706':'#059669')};"></div>
+          </div>
+          <div style="font-size:12.5px;color:var(--ink-secondary);">${l.impact}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('historyContainer').innerHTML = SITE.history.slice().reverse().map((h, i) => `
+        <div class="jd-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="color:var(--ink-primary);">Versão ${h.versionId} — ${h.name}</strong>
+            <span class="chip ${i===0?'ok':'info'}">${i===0?'Versão Live Atual':'Histórico'}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--ink-secondary);">
+            Tags: <strong>${h.activeTagCount} ativas</strong> (${h.pausedTagCount} pausadas) • Gatilhos: <strong>${h.triggerCount}</strong> • Variáveis: <strong>${h.variableCount}</strong>
+          </div>
+        </div>
+      `).join('');
+
+      // 7. Render Dev Checklist
+      document.getElementById('devChecklistContainer').innerHTML = SITE.devChecklist.map(c => `<li>${c}</li>`).join('');
+    }
+
+    function selectStep(idx) {
+      const s = SITE.journeySteps[idx];
+      SITE.journeySteps.forEach((_, i) => {
+        const b = document.getElementById('jnode-' + i);
+        if (b) b.classList.toggle('active', i === idx);
+      });
+      document.getElementById('journeyDetailContainer').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border-hairline);padding-bottom:12px;">
+          <div>
+            <span class="chip ${s.status}" style="margin-bottom:6px;">${s.statusLabel}</span>
+            <h3 style="font-size:17px;font-weight:800;color:var(--ink-primary);">Etapa ${s.num}: ${s.name}</h3>
+            <p style="font-size:13.5px;color:var(--ink-secondary);margin-top:3px;">${s.didacticWhatHappens}</p>
+          </div>
+          <div style="text-align:right;font-size:12px;color:var(--ink-muted);">
+            <div><strong>Desktop:</strong> ${s.latencyDesktop}</div>
+            ${s.latencyMobile ? `<div><strong>Mobile:</strong> ${s.latencyMobile}</div>` : ''}
+          </div>
+        </div>
+        <div class="jd-grid">
+          <div class="jd-box">
+            <div class="jd-box-title">📡 1. O Que Dispara Hoje Nesta Etapa</div>
+            <ul class="jd-list">${s.currentTagsFiring.map(t => `<li>${t}</li>`).join('')}</ul>
+          </div>
+          <div class="jd-box">
+            <div class="jd-box-title">🚨 2. Falhas, Duplicidades ou Pontos Cegos</div>
+            <p style="font-size:13px;color:var(--ink-secondary);">${s.gapsAndFailures}</p>
+          </div>
+          <div class="jd-box">
+            <div class="jd-box-title">🎯 3. Arquitetura Recomendada (Como Deve Ficar)</div>
+            <p style="font-size:13px;color:var(--status-ok-text);font-weight:600;">${s.targetArchitecture}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTagTable() {
+      const q = (document.getElementById('tagSearch')?.value || '').toLowerCase();
+      const plat = document.getElementById('platFilter')?.value || 'ALL';
+      const sev = document.getElementById('sevFilter')?.value || 'ALL';
+
+      const filtered = SITE.tags.filter(t => {
+        const a = t.audit;
+        const mText = !q || (t.name + ' ' + a.businessTitle + ' ' + a.didacticSummary + ' ' + a.whereFires + ' ' + a.platform).toLowerCase().includes(q);
+        const mPlat = plat === 'ALL' || a.platform.includes(plat);
+        const mSev = sev === 'ALL' || a.severity === sev;
+        return mText && mPlat && mSev;
+      });
+
+      document.getElementById('tagsTableBody').innerHTML = filtered.map(t => {
+        const a = t.audit;
+        return `
+          <tr style="cursor:pointer;" onclick="openTagModal('${t.id}')">
+            <td>
+              <div style="font-weight:700;color:var(--ink-primary);">${a.businessTitle}</div>
+              <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">Nome no GTM: <strong>${t.name}</strong> <span class="dev-only code-mono">[Tag #${t.id} • ${t.type}]</span></div>
+            </td>
+            <td><span class="chip info">${a.platform}</span><div style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;">${a.category}</div></td>
+            <td style="font-size:12.5px;">${a.whereFires}</td>
+            <td><span class="chip ${a.severity}">${a.statusAudit}</span></td>
+            <td style="font-size:12.5px;">
+              <div style="margin-bottom:6px;">${a.didacticSummary}</div>
+              <div style="color:var(--brand-primary);font-weight:700;">👉 Recomendação: ${a.recommendation}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openTagModal(tagId) {
+      const t = SITE.tags.find(x => String(x.id) === String(tagId));
+      if (!t) return;
+      const a = t.audit;
+      const trigs = (t.firingTriggers || []).map(f => `<li><strong>${f.name}</strong> (${f.type}) — <span class="code-mono">${f.conditions}</span></li>`).join('') || '<li><strong style="color:var(--status-crit-text);">NENHUM GATILHO VINCULADO (Tag Órfã!)</strong></li>';
+
+      document.getElementById('tagModalContent').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;">
+          <div>
+            <span class="chip ${a.severity}">${a.statusAudit}</span>
+            <h3 style="font-family:'Fraunces',serif;font-size:21px;margin-top:8px;color:var(--ink-primary);">${a.businessTitle}</h3>
+            <p style="font-size:13px;color:var(--ink-muted);">Tag GTM: <strong>${t.name}</strong> • Plataforma: ${a.platform} • Status: ${t.paused ? 'Pausada' : 'Ativa'}</p>
+          </div>
+          <button type="button" class="btn-action" onclick="closeModal()">✕ Fechar</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:var(--ink-secondary);">
+          <div class="jd-box">
+            <div class="jd-box-title">💡 Explicação Didática (Para Negócios e Produto)</div>
+            <p>${a.didacticSummary}</p>
+          </div>
+          <div class="jd-box">
+            <div class="jd-box-title">🎯 Onde Dispara & Gatilhos Vinculados no GTM</div>
+            <p style="margin-bottom:6px;"><strong>Local de Disparo:</strong> ${a.whereFires}</p>
+            <ul class="jd-list">${trigs}</ul>
+          </div>
+          <div class="jd-grid" style="margin-top:0;">
+            <div class="jd-box">
+              <div class="jd-box-title">🔍 Duplicidade & Conflitos</div>
+              <p style="font-size:12.5px;">${a.duplicateCheck}</p>
+            </div>
+            <div class="jd-box">
+              <div class="jd-box-title">⚡ Impacto de Latência</div>
+              <p style="font-size:12.5px;">${a.latencyImpact}</p>
+            </div>
+            <div class="jd-box">
+              <div class="jd-box-title">🧬 Auditoria de Parâmetros</div>
+              <p style="font-size:12.5px;">${a.paramAudit}</p>
+            </div>
+          </div>
+          <div class="jd-box" style="border-color:var(--status-ok-border);background:var(--status-ok-bg);">
+            <div class="jd-box-title" style="color:var(--status-ok-text);">✅ Ação Recomendada</div>
+            <p style="color:var(--ink-primary);font-weight:600;">${a.recommendation}</p>
+          </div>
+          <div class="jd-box">
+            <div class="jd-box-title">🛠️ Diagnóstico de Engenharia (GTM / CDP)</div>
+            <p class="code-mono" style="display:block;padding:8px;">${a.technicalDiagnosis}</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('tagModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('tagModal').classList.remove('open');
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.querySelectorAll('.page-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function toggleDevMode() {
+      document.body.classList.toggle('dev-mode');
+      document.getElementById('btnDev').classList.toggle('active-dev');
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
