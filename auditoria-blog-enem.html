@@ -676,6 +676,194 @@
       <div class="journey-detail-panel" id="roadmapDetailPanel"></div>
     </section>
 
+    <!-- SEÇÃO: O QUE ESPERAR PÓS-PUBLICAÇÃO & GUIA DE ACOMPANHAMENTO DE ÊXITO (SCHEMA UNIFICADO VITRU + 5 KPIS DE CRO) -->
+    <section class="roadmap-card" style="margin-bottom: 24px; border-left: 5px solid #059669;">
+      <div class="section-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="chip ok">🎯 GUIA DE ÊXITO PÓS-PUBLICAÇÃO & SCHEMA UNIFICADO VITRU</span>
+            <span class="chip info">100% Compatível Coluna-a-Coluna com Uniasselvi e Unicesumar</span>
+          </div>
+          <h2 class="section-title">O Que Esperar de Resultado & O Que a Equipe Deve Acompanhar para Medir o Êxito</h2>
+          <p class="section-sub">Como padronizamos a variável mestre <code>global--settings--sem-ecommerce</code> (21 colunas) e os eventos nativos da Vitru, abaixo estão os 5 indicadores que comprovarão o sucesso da publicação e a matriz técnica de colunas.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-action" style="background:var(--brand-primary);color:#FFF;border-color:var(--brand-primary);" onclick="switchSuccessTab('kpis', this)">📈 1. Os 5 Indicadores de Êxito (O Que Acompanhar)</button>
+          <button type="button" class="btn-action" onclick="switchSuccessTab('schema', this)">🧬 2. Matriz De-Para do Schema Unificado (3 Marcas)</button>
+          <button type="button" class="btn-action" onclick="switchSuccessTab('payloads', this)">📡 3. Payloads Reais Validados pelo Cesare (JSON)</button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 1: OS 5 INDICADORES DE ÊXITO PARA ACOMPANHAR PÓS-PUBLICAÇÃO -->
+      <div id="success-view-kpis">
+        <div class="roadmap-nodes-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 0;">
+          <div class="jd-box" style="border-top: 4px solid #059669;">
+            <div style="font-size:11px;font-weight:800;color:#059669;margin-bottom:4px;">INDICADOR DE ÊXITO 01</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Funil Login Social (<code>login</code> ➔ <code>criar_conta</code>)</div>
+            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
+              <strong>O que acompanhar no GA4:</strong> Comparar quantos alunos clicam nos botões OAuth em <code>/inscreva-se/</code> (evento <code>login</code> separado por <code>method = google | facebook</code>) versus quantos concluem <code>/confirmar-cadastro</code> (<code>criar_conta</code>).<br>
+              <strong style="color:#047857;">Meta de Êxito:</strong> Visibilidade inédita da perda no OAuth e descoberta de qual login social converte mais.
+            </p>
+          </div>
+
+          <div class="jd-box" style="border-top: 4px solid #0284C7;">
+            <div style="font-size:11px;font-weight:800;color:#0284C7;margin-bottom:4px;">INDICADOR DE ÊXITO 02</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Cadastros por Convênio (<code>referral</code>)</div>
+            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
+              <strong>O que acompanhar no GA4:</strong> Abrir o evento <code>criar_conta</code> quebrado pelo parâmetro <code>referral</code> (que recebe automaticamente <code>uniasselvi</code>, <code>unicesumar</code> ou <code>organico</code> do código Alpine.js/URL).<br>
+              <strong style="color:#0369A1;">Meta de Êxito:</strong> Provar quantos novos alunos inscritos vieram das rotas co-branded da Vitru.
+            </p>
+          </div>
+
+          <div class="jd-box" style="border-top: 4px solid #6D28D9;">
+            <div style="font-size:11px;font-weight:800;color:#6D28D9;margin-bottom:4px;">INDICADOR DE ÊXITO 03</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">CTR de Banners & Saída p/ Vitru (CRO)</div>
+            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
+              <strong>O que acompanhar no GA4:</strong> Dividir <code>select_promotion / view_promotion</code> por <code>creative_slot</code> e filtrar <code>select_content</code> onde <code>content_type</code> é <code>outbound_uniasselvi</code> ou <code>outbound_unicesumar</code>.<br>
+              <strong style="color:#6D28D9;">Meta de Êxito:</strong> Ranking dos banners e links ("Estude no Leo App", "Simulados") que mais enviam leads para a Vitru.
+            </p>
+          </div>
+
+          <div class="jd-box" style="border-top: 4px solid #D97706;">
+            <div style="font-size:11px;font-weight:800;color:#B45309;margin-bottom:4px;">INDICADOR DE ÊXITO 04</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Demanda no Simulador (<code>search</code>)</div>
+            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
+              <strong>O que acompanhar no GA4:</strong> Filtrar o evento <code>search</code> com <code>template_id = calculadora</code> (Simulador SiSU/ProUni) e <code>template_id = header</code> (Busca Interna), analisando <code>search_term</code> e <code>curso_name</code>.<br>
+              <strong style="color:#B45309;">Meta de Êxito:</strong> Mapa das carreiras (Direito, Medicina, Pedagogia) mais desejadas pelos alunos da Rede Enem.
+            </p>
+          </div>
+
+          <div class="jd-box" style="border-top: 4px solid #0F766E;">
+            <div style="font-size:11px;font-weight:800;color:#0F766E;margin-bottom:4px;">INDICADOR DE ÊXITO 05</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Favoritos & Simulados (<code>add_to_wishlist</code>)</div>
+            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
+              <strong>O que acompanhar no GA4:</strong> Volume de <code>add_to_wishlist</code> (alunos que marcam aulas como lidas/favoritas em <code>x-data="lidos"</code>) e <code>select_content</code> com <code>component_location = simulado_quiz_CRO</code> por <code>curso_name</code>.<br>
+              <strong style="color:#0F766E;">Meta de Êxito:</strong> Identificar as disciplinas com maior retenção e engajamento pedagógico.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 2: MATRIZ DE-PARA DO SCHEMA UNIFICADO VITRU -->
+      <div id="success-view-schema" style="display:none;">
+        <div style="overflow-x:auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Evento Oficial GA4 / BigQuery</th>
+                <th>Como é Usado na Uniasselvi & Unicesumar</th>
+                <th>Como Funciona Agora na Rede Enem (WS #7)</th>
+                <th>Colunas Chave Populada (<code>global--settings--sem-ecommerce</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--ink-primary);"><code>page_view</code></strong> (via <code>pageview</code>)</td>
+                <td>Dispara em toda rota do portal com <code>brand</code>, <code>page_type</code> e <code>platform_generation</code>.</td>
+                <td>Enriquecido na Tag #39 com as 21 colunas padrão Vitru em todas as páginas.</td>
+                <td><code>brand="curso_enem_gratuito"</code> • <code>page_type="home|disciplina|aula|simulador|inscricao"</code> • <code>curso_name</code> • <code>referral</code> (convênio)</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--ink-primary);"><code>view_promotion</code> & <code>select_promotion</code></strong></td>
+                <td>Impressão (50% visível) e clique nos banners de campanha da Home e vitrines.</td>
+                <td>Mede impressão e clique em <code>#tagflex-ceg</code>, <code>.banner-cta</code> e banners parceiros (mantendo <code>tagflex_ceg_1/2</code> ativas).</td>
+                <td><code>component_location="View_Banners"</code> • <code>template_id="promo_cards_horizontal"</code> • <code>creative_name</code> • <code>creative_slot</code> • <code>promotion_id</code> • <code>promotion_name</code> • <code>url</code></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--ink-primary);"><code>select_content</code></strong></td>
+                <td>Evento universal de CRO para cliques em menu, cards de curso, FAQ, calculadora e rodapé.</td>
+                <td>Mede cliques no Menu, CTAs de Inscrição, Cards de Disciplina, Simulados (<code>wpProQuiz</code>), Downloads PDF e Links para Uniasselvi/Unicesumar.</td>
+                <td><code>component_location="Menu_CRO | cta_inscricao_CRO | vitrine_cursos_CRO | simulado_quiz_CRO | download_material_CRO"</code> • <code>content_type="outbound_uniasselvi | outbound_unicesumar | ..."</code> • <code>element_text</code> • <code>url</code></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--ink-primary);"><code>search</code></strong></td>
+                <td>Busca de cursos no topo (<code>template_id="header"</code>) e filtros/calculadora (<code>template_id="calculadora"</code>).</td>
+                <td>Dispara ao pesquisar em <code>#search-field</code> (topo) E ao clicar em <em>"Simular agora!"</em> no Simulador SiSU/ProUni.</td>
+                <td><code>component_location="Search_CRO"</code> • <code>template_id="header | calculadora"</code> • <code>search_term</code> • <code>curso_name</code> • <code>method="simulador_sisu"</code></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--ink-primary);"><code>add_to_wishlist</code></strong></td>
+                <td>Clique no ícone de coração para favoritar um curso na vitrine.</td>
+                <td>Dispara quando o aluno marca uma aula como lida/favorita no componente Alpine.js (<code>x-data="lidos"</code>).</td>
+                <td><code>component_location="vitrine_cursos_CRO"</code> • <code>template_id="matriz_curricular"</code> • <code>content_type="marcar_lido_favorito"</code> • <code>curso_name</code> • <code>element_text</code></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--ink-primary);"><code>login</code> & <code>criar_conta</code></strong></td>
+                <td>Autenticação do candidato e conversão principal de cadastro.</td>
+                <td><code>login</code> dispara no clique em Google/Facebook em <code>/inscreva-se/</code>; <code>criar_conta</code> dispara na conclusão em <code>/confirmar-cadastro</code>.</td>
+                <td><code>component_location="login_social_CRO"</code> • <code>method="google | facebook"</code> • <code>referral="uniasselvi | unicesumar | organico"</code> • <code>gtm_info</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 3: PAYLOADS REAIS VALIDADOS PELO CESARE -->
+      <div id="success-view-payloads" style="display:none;">
+        <div class="split-2" style="margin-bottom:0;">
+          <div class="jd-box">
+            <div class="jd-box-title">📡 Exemplo 1: Clique em Link p/ Uniasselvi & Favoritar Aula (Validado ao Vivo pelo Cesare)</div>
+            <pre class="code-mono" style="display:block;padding:10px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;">// 1. Transferência p/ Uniasselvi (select_content)
+{
+  "event": "select_content",
+  "brand": "curso_enem_gratuito",
+  "platform_generation": "wp_rede_enem",
+  "conversion_environment": "online_frontend",
+  "page_type": "home",
+  "component_location": "Menu_CRO",
+  "template_id": "header",
+  "content_type": "outbound_uniasselvi",
+  "element_type": "link",
+  "element_text": "Simulados Uniasselvi",
+  "url": "/simulados-uniasselvi/",
+  "referral": "uniasselvi"
+}
+
+// 2. Marcar Aula Lida / Favoritar (add_to_wishlist)
+{
+  "event": "add_to_wishlist",
+  "brand": "curso_enem_gratuito",
+  "page_type": "disciplina",
+  "curso_name": "redacao",
+  "component_location": "vitrine_cursos_CRO",
+  "template_id": "matriz_curricular",
+  "content_type": "marcar_lido_favorito",
+  "element_type": "button",
+  "element_text": "Coesão e Coerência Textual"
+}</pre>
+          </div>
+          <div class="jd-box">
+            <div class="jd-box-title">📡 Exemplo 2: Banner TagFlex/CTA & Login Social OAuth (Validado ao Vivo pelo Cesare)</div>
+            <pre class="code-mono" style="display:block;padding:10px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;">// 3. Impressão/Clique em Banner (view_promotion / select_promotion)
+{
+  "event": "select_promotion",
+  "brand": "curso_enem_gratuito",
+  "component_location": "View_Banners",
+  "template_id": "promo_cards_horizontal",
+  "content_type": "banner_promocional",
+  "element_type": "banner",
+  "creative_name": "pastinhas.webp",
+  "creative_slot": "slot_9",
+  "promotion_id": "promo_home",
+  "promotion_name": "Homem sorrindo"
+}
+
+// 4. Clique Login Social Google em /inscreva-se/ (login)
+{
+  "event": "login",
+  "brand": "curso_enem_gratuito",
+  "page_type": "inscricao",
+  "component_location": "login_social_CRO",
+  "template_id": "form_oauth",
+  "content_type": "oauth_login_social",
+  "method": "google",
+  "referral": "uniasselvi"
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4 Dedicated Sub-Tabs for THIS Site -->
     <nav class="page-nav" aria-label="Abas de aprofundamento do site">
       <button type="button" class="page-tab active" onclick="switchTab('jornada', this)">
@@ -1206,6 +1394,23 @@
     function toggleDevMode() {
       document.body.classList.toggle('dev-mode');
       document.getElementById('btnDev').classList.toggle('active-dev');
+    }
+
+    function switchSuccessTab(viewName, btn) {
+      ['kpis', 'schema', 'payloads'].forEach(v => {
+        const el = document.getElementById('success-view-' + v);
+        if (el) el.style.display = v === viewName ? 'block' : 'none';
+      });
+      if (btn && btn.parentElement) {
+        Array.from(btn.parentElement.querySelectorAll('button')).forEach(b => {
+          b.style.background = 'var(--bg-surface)';
+          b.style.color = 'var(--ink-primary)';
+          b.style.borderColor = 'var(--border-strong)';
+        });
+        btn.style.background = 'var(--brand-primary)';
+        btn.style.color = '#FFFFFF';
+        btn.style.borderColor = 'var(--brand-primary)';
+      }
     }
 
     initPage();
