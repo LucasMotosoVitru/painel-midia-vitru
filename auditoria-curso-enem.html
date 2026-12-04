@@ -823,51 +823,67 @@
         </div>
       </div>
 
-      <!-- SUB-VIEW 1: OS 5 INDICADORES DE ÊXITO PARA ACOMPANHAR PÓS-PUBLICAÇÃO -->
+      <!-- SUB-VIEW 1: OS 5 INDICADORES DE ÊXITO & RESULTADOS REAIS PÓS-48H EM PRODUÇÃO -->
       <div id="success-view-kpis">
+        <div style="background:var(--status-ok-bg);border:1.5px solid var(--status-ok-border);border-radius:12px;padding:14px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <span class="chip ok" style="margin-bottom:4px;">🏆 RESULTADO REAL PÓS-48H EM PRODUÇÃO (GA4 G-HP34CL9WF4 • 02/12 A 04/12/2026)</span>
+            <div style="font-size:14.5px;font-weight:800;color:var(--ink-primary);">Em apenas 48h no ar (GTM v6), saímos de 0 para +8.317 novos eventos estruturados de CRO e Funil no GA4!</div>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12.5px;">
+            <div><strong>select_content:</strong> <span style="color:var(--status-ok-text);font-weight:800;">3.271</span> (era 0)</div>
+            <div><strong>view_promotion:</strong> <span style="color:var(--status-ok-text);font-weight:800;">2.482</span> (era 0)</div>
+            <div><strong>add_to_wishlist:</strong> <span style="color:var(--status-ok-text);font-weight:800;">1.676</span> (era 0)</div>
+            <div><strong>login OAuth:</strong> <span style="color:var(--status-ok-text);font-weight:800;">354</span> (era 0)</div>
+            <div><strong>criar_conta:</strong> <span style="color:var(--status-ok-text);font-weight:800;">363</span></div>
+          </div>
+        </div>
+
         <div class="roadmap-nodes-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 0;">
           <div class="jd-box" style="border-top: 4px solid #059669;">
-            <div style="font-size:11px;font-weight:800;color:#059669;margin-bottom:4px;">INDICADOR DE ÊXITO 01</div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Funil Login Social (<code>login</code> ➔ <code>criar_conta</code>)</div>
+            <div style="font-size:11px;font-weight:800;color:#059669;margin-bottom:4px;">1. FUNIL LOGIN SOCIAL (48H REAIS)</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Google Converte 4,8x Mais que Facebook!</div>
             <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
-              <strong>O que acompanhar no GA4:</strong> Comparar quantos alunos clicam nos botões OAuth em <code>/inscreva-se/</code> (evento <code>login</code> separado por <code>method = google | facebook</code>) versus quantos concluem <code>/confirmar-cadastro</code> (<code>criar_conta</code>).<br>
-              <strong style="color:#047857;">Meta de Êxito:</strong> Visibilidade inédita da perda no OAuth e descoberta de qual login social converte mais.
+              • <strong>Google OAuth:</strong> <strong>323 cliques</strong> (91,2% da preferência) ➔ <strong>201 cadastros concluídos (62,2% de conversão!)</strong>.<br>
+              • <strong>Facebook OAuth:</strong> <strong>31 cliques</strong> (8,8%) ➔ apenas <strong>4 cadastros concluídos (12,9% de conversão — 87% de perda!)</strong>.<br>
+              <strong style="color:#047857;">Achado CRO:</strong> Destacar o botão do Google como CTA primário em <code>/inscreva-se/</code>.
             </p>
           </div>
 
           <div class="jd-box" style="border-top: 4px solid #0284C7;">
-            <div style="font-size:11px;font-weight:800;color:#0284C7;margin-bottom:4px;">INDICADOR DE ÊXITO 02</div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Cadastros por Convênio (<code>referral</code>)</div>
+            <div style="font-size:11px;font-weight:800;color:#0284C7;margin-bottom:4px;">2. CTR REAL DE BANNERS (48H REAIS)</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">2.482 Impressões • 96 Cliques (CTR 3,87%)</div>
             <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
-              <strong>O que acompanhar no GA4:</strong> Abrir o evento <code>criar_conta</code> quebrado pelo parâmetro <code>referral</code> (que recebe automaticamente <code>uniasselvi</code>, <code>unicesumar</code> ou <code>organico</code> do código Alpine.js/URL).<br>
-              <strong style="color:#0369A1;">Meta de Êxito:</strong> Provar quantos novos alunos inscritos vieram das rotas co-branded da Vitru.
-            </p>
-          </div>
-
-          <div class="jd-box" style="border-top: 4px solid #6D28D9;">
-            <div style="font-size:11px;font-weight:800;color:#6D28D9;margin-bottom:4px;">INDICADOR DE ÊXITO 03</div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">CTR de Banners & Saída p/ Vitru (CRO)</div>
-            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
-              <strong>O que acompanhar no GA4:</strong> Dividir <code>select_promotion / view_promotion</code> por <code>creative_slot</code> e filtrar <code>select_content</code> onde <code>content_type</code> é <code>outbound_uniasselvi</code> ou <code>outbound_unicesumar</code>.<br>
-              <strong style="color:#6D28D9;">Meta de Êxito:</strong> Ranking dos banners e links ("Estude no Leo App", "Simulados") que mais enviam leads para a Vitru.
-            </p>
-          </div>
-
-          <div class="jd-box" style="border-top: 4px solid #D97706;">
-            <div style="font-size:11px;font-weight:800;color:#B45309;margin-bottom:4px;">INDICADOR DE ÊXITO 04</div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Demanda no Simulador (<code>search</code>)</div>
-            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
-              <strong>O que acompanhar no GA4:</strong> Filtrar o evento <code>search</code> com <code>template_id = calculadora</code> (Simulador SiSU/ProUni) e <code>template_id = header</code> (Busca Interna), analisando <code>search_term</code> e <code>curso_name</code>.<br>
-              <strong style="color:#B45309;">Meta de Êxito:</strong> Mapa das carreiras (Direito, Medicina, Pedagogia) mais desejadas pelos alunos da Rede Enem.
+              • <strong>Banners da Home (<code>/</code>):</strong> <strong>393 impressões</strong> (50% visível) e <strong>79 cliques</strong> = <strong>CTR excelente de 20,1%!</strong><br>
+              • <strong>Banners Internos de Aulas (TagFlex):</strong> <strong>2.089 impressões</strong> e apenas <strong>17 cliques</strong> = <strong>CTR de 0,81%</strong> (fadiga de criativo estático nas aulas).
             </p>
           </div>
 
           <div class="jd-box" style="border-top: 4px solid #0F766E;">
-            <div style="font-size:11px;font-weight:800;color:#0F766E;margin-bottom:4px;">INDICADOR DE ÊXITO 05</div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">Favoritos & Simulados (<code>add_to_wishlist</code>)</div>
+            <div style="font-size:11px;font-weight:800;color:#0F766E;margin-bottom:4px;">3. RETENÇÃO PEDAGÓGICA (48H REAIS)</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">1.676 Aulas Marcadas como Concluídas!</div>
             <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
-              <strong>O que acompanhar no GA4:</strong> Volume de <code>add_to_wishlist</code> (alunos que marcam aulas como lidas/favoritas em <code>x-data="lidos"</code>) e <code>select_content</code> com <code>component_location = simulado_quiz_CRO</code> por <code>curso_name</code>.<br>
-              <strong style="color:#0F766E;">Meta de Êxito:</strong> Identificar as disciplinas com maior retenção e engajamento pedagógico.
+              • <strong>Top Planos:</strong> <em>Plano Extensivo</em> (<strong>549 aulas lidas</strong>), <em>Extensivo Correria</em> (<strong>374</strong>), <em>Semiextensivo</em> (<strong>151</strong>), <em>Intensivo</em> (<strong>111</strong>).<br>
+              • <strong>Top Matérias:</strong> <em>Atualidades</em> (<strong>71</strong>), <em>Português</em> (<strong>52</strong>), <em>Ed. Física</em> (<strong>48</strong>), <em>Redação</em> (<strong>46</strong>), <em>História</em> (<strong>39</strong>), <em>Física</em> (<strong>37</strong>).
+            </p>
+          </div>
+
+          <div class="jd-box" style="border-top: 4px solid #6D28D9;">
+            <div style="font-size:11px;font-weight:800;color:#6D28D9;margin-bottom:4px;">4. JORNADA & SIMULADOS (48H REAIS)</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">3.271 Cliques de Jornada Mapeados</div>
+            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
+              • <strong>Trilhas e Aulas (<code>card_blog / card_curso</code>):</strong> <strong>1.281 cliques</strong>.<br>
+              • <strong>Menu & Header (<code>button_header</code>):</strong> <strong>388 cliques</strong>.<br>
+              • <strong>Simulados Quiz (<code>card_duvidas</code>):</strong> <strong>196 resoluções</strong> (destaque para <em>Brasil Colônia</em> com 105 interações).
+            </p>
+          </div>
+
+          <div class="jd-box" style="border-top: 4px solid #D97706;">
+            <div style="font-size:11px;font-weight:800;color:#B45309;margin-bottom:4px;">5. SIMULADOR SISU/PROUNI & BUSCA</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink-primary);margin-bottom:6px;">120 Consultas & Simulações em 48h</div>
+            <p style="font-size:12px;color:var(--ink-secondary);line-height:1.45;">
+              • <strong>Simulador SiSU & ProUni:</strong> <strong>75 simulações</strong> capturadas no evento <code>search</code> (Estados com maior demanda simulada: <strong>PI, SP, RJ, RS e GO</strong>).<br>
+              • <strong>Temas mais buscados no topo:</strong> <em>Ciências da Natureza, Redação, Acentuação e Ortografia, Leis de Newton</em>.
             </p>
           </div>
         </div>
